@@ -28,6 +28,7 @@ Thumbs.db
 .env
 .venv/
 venv/
-uploads/
+/uploads/
+/backend/uploads/
 *.db
 *.hprof
