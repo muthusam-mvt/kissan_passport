@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">Kisan Passport</string>
+    <string name="app_tagline">Agricultural Identity, Transaction &amp; Traceability</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_farms">My Farms</string>
+    <string name="nav_harvest">Harvest</string>
+    <string name="nav_transactions">Payments</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_ai_assistant">AI Assistant</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">Kisan Passport</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_record_harvest">Record Harvest</string>
+    <string name="home_add_farm">Add Farm Plot</string>
+    <string name="home_overview">Farm Overview</string>
+    <string name="home_total_farms">Registered Farms</string>
+    <string name="home_total_harvest">Harvest Recorded</string>
+    <string name="home_under_review">Under Review</string>
+    <string name="home_verified">Verified</string>
+    <string name="home_recent_payments">Recent Settled Payments</string>
+    <string name="home_payments_desc">Settled directly to bank account via FPO buyer order</string>
+    <string name="home_pending_sync_title">Pending Offline Sync</string>
+    <string name="home_pending_sync_desc">%1$d harvest record(s) stored locally. Will sync automatically.</string>
+    <string name="home_sync_now">Sync Now</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">My Farm Plots</string>
+    <string name="farm_add_title">Register New Farm Plot</string>
+    <string name="farm_name_label">Farm Plot Name</string>
+    <string name="farm_crop_label">Primary Crop (e.g. Soybean)</string>
+    <string name="farm_area_label">Area</string>
+    <string name="farm_unit_label">Unit (Acres/Guntha)</string>
+    <string name="farm_village_label">Village</string>
+    <string name="farm_district_label">District</string>
+    <string name="farm_gps_title">GPS Location</string>
+    <string name="farm_gps_capture">Capture GPS</string>
+    <string name="farm_save_button">Save Farm Plot</string>
+    <string name="farm_empty">No farms registered yet. Click + to add your farm.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">My Harvest Records</string>
+    <string name="harvest_add_title">Record Produce &amp; Harvest</string>
+    <string name="harvest_offline_banner">Offline-First Mode: Even with zero internet, records are saved securely on device and auto-sync when network returns.</string>
+    <string name="harvest_crop_label">Crop Name</string>
+    <string name="harvest_variety_label">Crop Variety (e.g. JS-335)</string>
+    <string name="harvest_quantity_label">Quantity</string>
+    <string name="harvest_unit_label">Unit (Quintals/Kg)</string>
+    <string name="harvest_farm_label">Associated Farm Plot</string>
+    <string name="harvest_gps_label">Field GPS Location</string>
+    <string name="harvest_gps_tag">Tag GPS</string>
+    <string name="harvest_notes_label">Quality &amp; Threshing Notes</string>
+    <string name="harvest_save_button">Save &amp; Sync Harvest</string>
+    <string name="harvest_voice_hint">Tap microphone to speak</string>
+    <string name="harvest_empty">No harvest records found. Tap + to record produce.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">Synced</string>
+    <string name="status_pending_sync">Pending Sync</string>
+    <string name="status_sync_failed">Sync Failed</string>
+    <string name="status_under_review">Under Review</string>
+    <string name="status_verified">FPO Verified</string>
+    <string name="status_rejected">Rejected</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">Listening… Speak now</string>
+    <string name="voice_permission_required">Microphone permission is required for voice input</string>
+    <string name="voice_error">Speech recognition unavailable or not recognized</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">Kisan AI Assistant</string>
+    <string name="ai_subtitle">Ask questions or speak your harvest</string>
+    <string name="ai_placeholder">Ask a question or enter harvest details…</string>
+    <string name="ai_draft_ready">Draft Harvest Ready</string>
+    <string name="ai_confirm_button">Confirm &amp; Record Harvest</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">My Payment Receipts</string>
+    <string name="transactions_empty">No payment transactions recorded yet.</string>
+    <string name="transactions_method">Method: %1$s</string>
+    <string name="transactions_ref">UTR / Ref: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">Farmer Identity Passport</string>
+    <string name="profile_farmer_id">Farmer ID</string>
+    <string name="profile_location">Location: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">Mobile: %1$s</string>
+    <string name="profile_language">Preferred Language</string>
+    <string name="profile_logout">Sign Out</string>
+
+    <!-- Auth -->
+    <string name="login_title">Farmer Login</string>
+    <string name="login_phone">Mobile Number (10 digits)</string>
+    <string name="login_password">Password</string>
+    <string name="login_button">Sign In</string>
+    <string name="login_no_account">New Farmer? Register Here</string>
+    <string name="register_title">Farmer Registration</string>
+    <string name="register_name">Full Name</string>
+    <string name="register_village">Village</string>
+    <string name="register_district">District</string>
+    <string name="register_button">Create Farmer Account</string>
+
+    <!-- Common, Validation, Profile, QR & AI Extensions -->
+    <string name="common_view_all">View All</string>
+    <string name="common_unknown">Unknown</string>
+    <string name="common_state">State</string>
+    <string name="farm_add_fab">Add Farm</string>
+    <string name="farm_empty_title">No farms registered</string>
+    <string name="farm_area_value">Area: %1$s %2$s</string>
+    <string name="farm_village_value">Village: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS coordinates not captured yet</string>
+    <string name="farm_gps_tagged">Plot boundary GPS tagged!</string>
+    <string name="harvest_pending_sync_banner">%1$d record(s) pending sync to server</string>
+    <string name="harvest_all_synced_banner">All local records synchronized with central server</string>
+    <string name="harvest_offline_pending_id">Offline Pending ID</string>
+    <string name="harvest_farm_plot_prefix">Farm Plot: %1$s</string>
+    <string name="harvest_geo_tagged">Geo-Tagged</string>
+    <string name="harvest_qr_trace_prefix">QR Trace: %1$s</string>
+    <string name="harvest_view_certificate">View Certificate</string>
+    <string name="harvest_gps_not_captured">No GPS captured</string>
+    <string name="harvest_gps_updated">Field GPS location updated!</string>
+    <string name="harvest_voice_recognized">Voice input recognized!</string>
+    <string name="voice_unavailable">Speech recognition not available on this device</string>
+    <string name="voice_service_unavailable">Voice recognition service unavailable</string>
+    <string name="voice_no_match">No speech detected. Please speak clearly.</string>
+    <string name="voice_network_error">Network error during speech recognition.</string>
+    <string name="voice_audio_error">Audio recording error.</string>
+    <string name="voice_paused">Speech recognition paused.</string>
+    <string name="voice_unrecognized">Could not recognize words</string>
+    <string name="voice_start_failed">Failed to start speech recognition</string>
+    <string name="ai_welcome">Namaste! I am your Kisan AI Assistant. You can ask questions about the app, or describe your harvest to prepare an entry conversationally.</string>
+    <string name="ai_connection_error">Could not connect to AI service. Please check connection.</string>
+    <string name="ai_offline_fallback">Offline Assistant: You can record harvests directly using the + Record Harvest button.</string>
+    <string name="ai_chip_what_is_kp">What is KP?</string>
+    <string name="ai_chip_verification">Verification</string>
+    <string name="ai_chip_record_sample">Record 40 Qtl</string>
+    <string name="ai_saved_message">✓ Harvest entry successfully saved locally and queued for FPO synchronization!</string>
+    <string name="ai_saved_toast">Harvest saved to device database!</string>
+    <string name="ai_processing">AI is processing…</string>
+    <string name="ai_draft_farm">• Farm: %1$s</string>
+    <string name="ai_draft_crop">• Crop: %1$s (%2$s)</string>
+    <string name="profile_language_updated">Language updated</string>
+    <string name="profile_personal_details">Personal Details</string>
+    <string name="profile_consent_title">Data Sharing Consent</string>
+    <string name="profile_consent_desc">Your harvest records and anonymized origin info are shared only with your FPO and authorized buyers for batch traceability. Private phone and KYC records remain encrypted and protected.</string>
+    <string name="login_demo_farmer">⚡ Pilot Farmer: Ramesh Pawar (Baramati)</string>
+    <string name="register_subtitle">Enter details to create your digital Kisan Passport identity linked with your FPO.</string>
+    <string name="register_already_account">Already have an account? Sign In</string>
+    <string name="val_name_min">Please enter your full legal name</string>
+    <string name="val_phone_min">Please enter a valid 10-digit phone number</string>
+    <string name="val_password_min">Password must be at least 6 characters</string>
+    <string name="val_village_req">Please enter your village name</string>
+</resources>

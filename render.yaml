@@ -1,0 +1,48 @@
+databases:
+  - name: kisan-passport-db
+    databaseName: kisan_passport
+    user: kisan_user
+    plan: free
+
+services:
+  - type: web
+    name: kisan-passport-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kisan-passport-db
+          property: connectionString
+      - key: PUBLIC_BASE_URL
+        value: https://kisan-passport-web.onrender.com
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: GEMINI_API_KEY
+        value: ""
+
+  - type: web
+    name: kisan-passport-web
+    runtime: node
+    rootDir: web-platform
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+      - key: NEXT_PUBLIC_API_URL
+        value: https://kisan-passport-api.onrender.com/api/v1
+      - key: BACKEND_API_URL
+        value: https://kisan-passport-api.onrender.com/api/:path*

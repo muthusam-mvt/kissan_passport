@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">किसान पासपोर्ट</string>
+    <string name="app_tagline">कृषि पहचान, डिजिटल लेनदेन और ट्रेसेबिलिटी</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_farms">खेत</string>
+    <string name="nav_harvest">फसल</string>
+    <string name="nav_transactions">भुगतान</string>
+    <string name="nav_profile">प्रोफाइल</string>
+    <string name="nav_ai_assistant">एआई सहायक</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">किसान पासपोर्ट</string>
+    <string name="home_quick_actions">त्वरित कार्य</string>
+    <string name="home_record_harvest">फसल दर्ज करें</string>
+    <string name="home_add_farm">खेत जोड़ें</string>
+    <string name="home_overview">खेत अवलोकन</string>
+    <string name="home_total_farms">पंजीकृत खेत</string>
+    <string name="home_total_harvest">दर्ज फसल</string>
+    <string name="home_under_review">समीक्षाधीन</string>
+    <string name="home_verified">सत्यापित</string>
+    <string name="home_recent_payments">हालिया प्राप्त भुगतान</string>
+    <string name="home_payments_desc">एफपीओ खरीदार आदेश से सीधे बैंक खाते में जमा</string>
+    <string name="home_pending_sync_title">लंबित ऑफलाइन सिंक</string>
+    <string name="home_pending_sync_desc">%1$d फसल रिकॉर्ड फोन में सुरक्षित हैं। नेटवर्क आने पर सिंक होंगे।</string>
+    <string name="home_sync_now">अभी सिंक करें</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">मेरे खेत</string>
+    <string name="farm_add_title">नया खेत पंजीकृत करें</string>
+    <string name="farm_name_label">खेत का नाम</string>
+    <string name="farm_crop_label">मुख्य फसल (उदा. सोयाबीन)</string>
+    <string name="farm_area_label">क्षेत्रफल</string>
+    <string name="farm_unit_label">इकाई (एकड़/गुंठा)</string>
+    <string name="farm_village_label">गांव</string>
+    <string name="farm_district_label">जिला</string>
+    <string name="farm_gps_title">जीपीएस स्थान</string>
+    <string name="farm_gps_capture">जीपीएस लें</string>
+    <string name="farm_save_button">खेत सहेजें</string>
+    <string name="farm_empty">कोई खेत पंजीकृत नहीं है। खेत जोड़ने के लिए + पर क्लिक करें।</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">मेरी फसल उपज</string>
+    <string name="harvest_add_title">फसल उपज दर्ज करें</string>
+    <string name="harvest_offline_banner">ऑफलाइन-प्रथम मोड: इंटरनेट न होने पर भी जानकारी फोन में सुरक्षित रहती है और नेटवर्क आने पर सिंक होती है।</string>
+    <string name="harvest_crop_label">फसल का नाम</string>
+    <string name="harvest_variety_label">फसल किस्म / वाण (उदा. JS-335)</string>
+    <string name="harvest_quantity_label">मात्रा</string>
+    <string name="harvest_unit_label">इकाई (क्विंटल/किलो)</string>
+    <string name="harvest_farm_label">संबंधित खेत</string>
+    <string name="harvest_gps_label">खेत जीपीएस स्थान</string>
+    <string name="harvest_gps_tag">जीपीएस टैग करें</string>
+    <string name="harvest_notes_label">गुणवत्ता व मड़ाई नोट्स</string>
+    <string name="harvest_save_button">सहेजें और सिंक करें</string>
+    <string name="harvest_voice_hint">बोलने के लिए माइक दबाएं</string>
+    <string name="harvest_empty">कोई फसल रिकॉर्ड नहीं मिला। नई प्रविष्टि के लिए + दबाएं।</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">सिंक किया गया</string>
+    <string name="status_pending_sync">सिंक लंबित</string>
+    <string name="status_sync_failed">सिंक विफल</string>
+    <string name="status_under_review">समीक्षाधीन</string>
+    <string name="status_verified">एफपीओ सत्यापित</string>
+    <string name="status_rejected">अस्वीकृत</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">सुन रहा हूँ… अब बोलें</string>
+    <string name="voice_permission_required">आवाज इनपुट के लिए माइक्रोफ़ोन की अनुमति आवश्यक है</string>
+    <string name="voice_error">आवाज पहचानी नहीं जा सकी या सेवा अनुपलब्ध है</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">किसान एआई सहायक</string>
+    <string name="ai_subtitle">सवाल पूछें या बोलकर फसल दर्ज कराएं</string>
+    <string name="ai_placeholder">सवाल पूछें या फसल विवरण बोलें…</string>
+    <string name="ai_draft_ready">फसल का प्रारूप तैयार है</string>
+    <string name="ai_confirm_button">पुष्टि करें और दर्ज करें</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">मेरी भुगतान रसीदें</string>
+    <string name="transactions_empty">अभी तक कोई भुगतान लेनदेन दर्ज नहीं हुआ है।</string>
+    <string name="transactions_method">पद्धति: %1$s</string>
+    <string name="transactions_ref">यूटीआर / संदर्भ: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">किसान डिजिटल पासपोर्ट</string>
+    <string name="profile_farmer_id">किसान आईडी</string>
+    <string name="profile_location">स्थान: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">मोबाइल: %1$s</string>
+    <string name="profile_language">पसंदीदा भाषा</string>
+    <string name="profile_logout">साइन आउट करें</string>
+
+    <!-- Auth -->
+    <string name="login_title">किसान लॉगिन</string>
+    <string name="login_phone">मोबाइल नंबर (10 अंक)</string>
+    <string name="login_password">पासवर्ड</string>
+    <string name="login_button">साइन इन करें</string>
+    <string name="login_no_account">नया किसान? यहाँ पंजीकरण करें</string>
+    <string name="register_title">किसान पंजीकरण</string>
+    <string name="register_name">पूरा नाम</string>
+    <string name="register_village">गांव</string>
+    <string name="register_district">जिला</string>
+    <string name="register_button">किसान खाता बनाएं</string>
+
+    <!-- Common, Validation, Profile, QR & AI Extensions -->
+    <string name="common_view_all">सभी देखें</string>
+    <string name="common_unknown">अज्ञात</string>
+    <string name="common_state">राज्य</string>
+    <string name="farm_add_fab">खेत जोड़ें</string>
+    <string name="farm_empty_title">कोई खेत पंजीकृत नहीं है</string>
+    <string name="farm_area_value">क्षेत्रफल: %1$s %2$s</string>
+    <string name="farm_village_value">गांव: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">जीपीएस निर्देशांक अभी तक कैप्चर नहीं हुए</string>
+    <string name="farm_gps_tagged">खेत की सीमा का जीपीएस टैग हो गया!</string>
+    <string name="harvest_pending_sync_banner">%1$d रिकॉर्ड सर्वर से सिंक होने के लिए लंबित हैं</string>
+    <string name="harvest_all_synced_banner">सभी स्थानीय रिकॉर्ड केंद्रीय सर्वर के साथ सिंक हैं</string>
+    <string name="harvest_offline_pending_id">ऑफ़लाइन लंबित आईडी</string>
+    <string name="harvest_farm_plot_prefix">खेत प्लॉट: %1$s</string>
+    <string name="harvest_geo_tagged">जियो-टैग्ड</string>
+    <string name="harvest_qr_trace_prefix">क्यूआर ट्रेस: %1$s</string>
+    <string name="harvest_view_certificate">प्रमाणपत्र देखें</string>
+    <string name="harvest_gps_not_captured">कोई जीपीएस कैप्चर नहीं</string>
+    <string name="harvest_gps_updated">खेत का जीपीएस स्थान अद्यतन किया गया!</string>
+    <string name="harvest_voice_recognized">आवाज़ पहचान सफल रही!</string>
+    <string name="voice_unavailable">इस डिवाइस पर वॉइस पहचान उपलब्ध नहीं है</string>
+    <string name="voice_service_unavailable">वॉइस पहचान सेवा उपलब्ध नहीं है</string>
+    <string name="voice_no_match">कोई आवाज़ नहीं मिली। कृपया स्पष्ट बोलें।</string>
+    <string name="voice_network_error">वॉइस पहचान के दौरान नेटवर्क त्रुटि।</string>
+    <string name="voice_audio_error">ऑडियो रिकॉर्डिंग त्रुटि।</string>
+    <string name="voice_paused">वॉइस पहचान रुकी हुई है।</string>
+    <string name="voice_unrecognized">शब्द पहचाने नहीं जा सके</string>
+    <string name="voice_start_failed">वॉइस पहचान शुरू करने में विफल</string>
+    <string name="ai_welcome">नमस्ते! मैं आपका किसान एआई सहायक हूँ। आप ऐप के बारे में प्रश्न पूछ सकते हैं या बोलकर फसल दर्ज करा सकते हैं।</string>
+    <string name="ai_connection_error">एआई सेवा से कनेक्ट नहीं हो सका। कृपया इंटरनेट जांचें।</string>
+    <string name="ai_offline_fallback">ऑफ़लाइन सहायक: आप + उपज दर्ज करें बटन का उपयोग करके सीधे फसल दर्ज कर सकते हैं।</string>
+    <string name="ai_chip_what_is_kp">केपी क्या है?</string>
+    <string name="ai_chip_verification">सत्यापन</string>
+    <string name="ai_chip_record_sample">40 क्विंटल दर्ज करें</string>
+    <string name="ai_saved_message">✓ उपज प्रविष्टि स्थानीय रूप से सहेजी गई और एफपीओ सिंक के लिए कतारबद्ध की गई!</string>
+    <string name="ai_saved_toast">उपज डिवाइस डेटाबेस में सहेजी गई!</string>
+    <string name="ai_processing">एआई प्रक्रिया चल रही है…</string>
+    <string name="ai_draft_farm">• खेत: %1$s</string>
+    <string name="ai_draft_crop">• फसल: %1$s (%2$s)</string>
+    <string name="profile_language_updated">भाषा अपडेट हो गई</string>
+    <string name="profile_personal_details">व्यक्तिगत विवरण</string>
+    <string name="profile_consent_title">डेटा साझाकरण सहमति</string>
+    <string name="profile_consent_desc">आपकी उपज के रिकॉर्ड और अनाम मूल जानकारी केवल आपके एफपीओ और अधिकृत खरीदारों के साथ बैच ट्रेसेबिलिटी के लिए साझा की जाती है। निजी फोन और केवाईसी सुरक्षित रहते हैं।</string>
+    <string name="login_demo_farmer">⚡ डेमो किसान: रमेश पवार (बारामती)</string>
+    <string name="register_subtitle">अपने एफपीओ से जुड़ी डिजिटल किसान पासपोर्ट पहचान बनाने के लिए विवरण दर्ज करें।</string>
+    <string name="register_already_account">पहले से खाता है? साइन इन करें</string>
+    <string name="val_name_min">कृपया अपना पूरा नाम दर्ज करें</string>
+    <string name="val_phone_min">कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें</string>
+    <string name="val_password_min">पासवर्ड कम से कम 6 अक्षरों का होना चाहिए</string>
+    <string name="val_village_req">कृपया अपने गांव का नाम दर्ज करें</string>
+</resources>

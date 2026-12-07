@@ -1,0 +1,33 @@
+# Node dependencies and build artifacts
+node_modules/
+.next/
+out/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Android / Gradle caches
+.gradle/
+build/
+*.iml
+.idea/
+local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment, uploads, databases, and JVM heap dumps
+.env
+.venv/
+venv/
+uploads/
+*.db
+*.hprof

@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: kisan_passport_db
+    restart: always
+    environment:
+      POSTGRES_USER: kisan_user
+      POSTGRES_PASSWORD: kisan_secure_password_2026
+      POSTGRES_DB: kisan_passport
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kisan_user -d kisan_passport"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: kisan_passport_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://kisan_user:kisan_secure_password_2026@db:5432/kisan_passport
+      SECRET_KEY: kisan-passport-super-secret-key-2026-pilot-production
+      PUBLIC_BASE_URL: http://localhost:3000
+      UPLOAD_DIR: ./uploads
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../web-platform
+      dockerfile: Dockerfile
+    container_name: kisan_passport_web
+    restart: always
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

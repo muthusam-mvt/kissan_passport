@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">కిసాన్ పాస్‌పోర్ట్</string>
+    <string name="app_tagline">వ్యవసాయ గుర్తింపు, లావాదేవీ &amp; ట్రేసబిలిటీ</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">హోమ్</string>
+    <string name="nav_farms">నా పొలాలు</string>
+    <string name="nav_harvest">పంట</string>
+    <string name="nav_transactions">చెల్లింపులు</string>
+    <string name="nav_profile">ప్రొఫైల్</string>
+    <string name="nav_ai_assistant">AI సహాయకుడు</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">కిసాన్ పాస్‌పోర్ట్</string>
+    <string name="home_quick_actions">త్వరిత చర్యలు</string>
+    <string name="home_record_harvest">పంట నమోదు చేయండి</string>
+    <string name="home_add_farm">పొలం జోడించండి</string>
+    <string name="home_overview">పొలం సారాంశం</string>
+    <string name="home_total_farms">నమోదైన పొలాలు</string>
+    <string name="home_total_harvest">నమోదైన పంట</string>
+    <string name="home_under_review">సమీక్షలో ఉంది</string>
+    <string name="home_verified">ధృవీకరించబడింది</string>
+    <string name="home_recent_payments">ఇటీవలి చెల్లింపులు</string>
+    <string name="home_payments_desc">FPO ఆర్డర్ ద్వారా నేరుగా బ్యాంకుకు చెల్లింపు</string>
+    <string name="home_pending_sync_title">ఆఫ్‌లైన్ సింక్ పెండింగ్‌లో ఉంది</string>
+    <string name="home_pending_sync_desc">%1$d పంట నమోదు(లు) పరికరంలో సేవ్ అయ్యాయి.</string>
+    <string name="home_sync_now">ఇప్పుడే సింక్ చేయండి</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">నా పొలాల ప్లాట్లు</string>
+    <string name="farm_add_title">కొత్త పొలం నమోదు</string>
+    <string name="farm_name_label">పొలం పేరు</string>
+    <string name="farm_crop_label">ప్రధాన పంట (ఉదా. సోయాబీన్)</string>
+    <string name="farm_area_label">విస్తీర్ణం</string>
+    <string name="farm_unit_label">యూనిట్ (ఎకరాలు/గుంట)</string>
+    <string name="farm_village_label">గ్రామం</string>
+    <string name="farm_district_label">జిల్లా</string>
+    <string name="farm_gps_title">GPS స్థానం</string>
+    <string name="farm_gps_capture">GPS తీసుకోండి</string>
+    <string name="farm_save_button">పొలాన్ని సేవ్ చేయండి</string>
+    <string name="farm_empty">ఇంకా పొలాలు నమోదు కాలేదు. + నొక్కి జోడించండి.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">నా పంట నమోదులు</string>
+    <string name="harvest_add_title">దిగుబడి &amp; పంట నమోదు</string>
+    <string name="harvest_offline_banner">ఆఫ్‌లైన్ మోడ్: ఇంటర్నెట్ లేకపోయినా డేటా సురక్షితంగా సేవ్ అవుతుంది.</string>
+    <string name="harvest_crop_label">పంట పేరు</string>
+    <string name="harvest_variety_label">రకం (ఉదా. JS-335)</string>
+    <string name="harvest_quantity_label">పరిమాణం</string>
+    <string name="harvest_unit_label">యూనిట్ (క్వింటాళ్ళు/కిలో)</string>
+    <string name="harvest_farm_label">సంబంధిత పొలం</string>
+    <string name="harvest_gps_label">క్షేత్ర GPS స్థానం</string>
+    <string name="harvest_gps_tag">GPS ట్యాగ్</string>
+    <string name="harvest_notes_label">నాణ్యత &amp; నూర్పిడి వివరాలు</string>
+    <string name="harvest_save_button">సేవ్ చేసి సింక్ చేయండి</string>
+    <string name="harvest_voice_hint">మాట్లాడటానికి మైక్ నొక్కండి</string>
+    <string name="harvest_empty">పంట నమోదులు లేవు. + నొక్కి జోడించండి.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">సింక్ అయింది</string>
+    <string name="status_pending_sync">సింక్ పెండింగ్</string>
+    <string name="status_sync_failed">సింక్ విఫలమైంది</string>
+    <string name="status_under_review">సమీక్షలో ఉంది</string>
+    <string name="status_verified">FPO ధృవీకరించింది</string>
+    <string name="status_rejected">తిరస్కరించబడింది</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">వింటోంది… ఇప్పుడు మాట్లాడండి</string>
+    <string name="voice_permission_required">వాయిస్ కోసం మైక్రోఫోన్ అనుమతి అవసరం</string>
+    <string name="voice_error">వాయిస్ గుర్తింపు అందుబాటులో లేదు</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">కిసాన్ AI సహాయకుడు</string>
+    <string name="ai_subtitle">ప్రశ్న అడగండి లేదా పంట వివరాలు చెప్పండి</string>
+    <string name="ai_placeholder">ప్రశ్న లేదా పంట వివరాలు టైప్ చేయండి…</string>
+    <string name="ai_draft_ready">పంట డ్రాఫ్ట్ సిద్ధం</string>
+    <string name="ai_confirm_button">నిర్ధారించి నమోదు చేయండి</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">నా చెల్లింపు రసీదులు</string>
+    <string name="transactions_empty">ఇంకా చెల్లింపు లావాదేవీలు లేవు.</string>
+    <string name="transactions_method">విధానం: %1$s</string>
+    <string name="transactions_ref">UTR / సూచన: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">రైతు గుర్తింపు పాస్‌పోర్ట్</string>
+    <string name="profile_farmer_id">రైతు ID</string>
+    <string name="profile_location">స్థానం: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">మొబైల్: %1$s</string>
+    <string name="profile_language">ఇష్టమైన భాష</string>
+    <string name="profile_logout">సైన్ అవుట్</string>
+
+    <!-- Auth -->
+    <string name="login_title">రైతు లాగిన్</string>
+    <string name="login_phone">మొబైల్ నంబర్ (10 అంకెలు)</string>
+    <string name="login_password">పాస్‌వర్డ్</string>
+    <string name="login_button">సైన్ ఇన్ చేయండి</string>
+    <string name="login_no_account">కొత్త రైతు? ఇక్కడ నమోదు చేసుకోండి</string>
+    <string name="register_title">రైతు నమోదు</string>
+    <string name="register_name">పూర్తి పేరు</string>
+    <string name="register_village">గ్రామం</string>
+    <string name="register_district">జిల్లా</string>
+    <string name="register_button">రైతు ఖాతా సృష్టించండి</string>
+
+    <!-- Extensions -->
+    <string name="common_view_all">అన్నీ చూడండి</string>
+    <string name="common_unknown">తెలియదు</string>
+    <string name="common_state">రాష్ట్రం</string>
+    <string name="farm_add_fab">పొలం జోడించు</string>
+    <string name="farm_empty_title">పొలాలు నమోదు కాలేదు</string>
+    <string name="farm_area_value">విస్తీర్ణం: %1$s %2$s</string>
+    <string name="farm_village_value">గ్రామం: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS ఇంకా నమోదు కాలేదు</string>
+    <string name="farm_gps_tagged">పొలం సరిహద్దు GPS ట్యాగ్ అయింది!</string>
+    <string name="harvest_pending_sync_banner">%1$d నమోదు(లు) సర్వర్‌కు సింక్ కావాల్సి ఉంది</string>
+    <string name="harvest_all_synced_banner">అన్ని స్థానిక నమోదులు సర్వర్‌తో సింక్ అయ్యాయి</string>
+    <string name="harvest_offline_pending_id">ఆఫ్‌లైన్ పెండింగ్ ID</string>
+    <string name="harvest_farm_plot_prefix">పొలం: %1$s</string>
+    <string name="harvest_geo_tagged">జియో-ట్యాగ్డ్</string>
+    <string name="harvest_qr_trace_prefix">QR ట్రేస్: %1$s</string>
+    <string name="harvest_view_certificate">ధృవపత్రం చూడండి</string>
+    <string name="harvest_gps_not_captured">GPS లేదు</string>
+    <string name="harvest_gps_updated">క్షేత్ర GPS స్థానం నవీకరించబడింది!</string>
+    <string name="harvest_voice_recognized">వాయిస్ గుర్తించబడింది!</string>
+    <string name="voice_unavailable">ఈ పరికరంలో వాయిస్ గుర్తింపు లేదు</string>
+    <string name="voice_service_unavailable">వాయిస్ సేవ అందుబాటులో లేదు</string>
+    <string name="voice_no_match">మాట వినిపించలేదు. స్పష్టంగా మాట్లాడండి.</string>
+    <string name="voice_network_error">వాయిస్ గుర్తింపులో నెట్‌వర్క్ లోపం.</string>
+    <string name="voice_audio_error">ఆడియో రికార్డింగ్ లోపం.</string>
+    <string name="voice_paused">వాయిస్ గుర్తింపు ఆగింది.</string>
+    <string name="voice_unrecognized">పదాలను గుర్తించలేకపోయాము</string>
+    <string name="voice_start_failed">వాయిస్ గుర్తింపు ప్రారంభం కాలేదు</string>
+    <string name="ai_welcome">నమస్తే! నేను మీ కిసాన్ AI సహాయకుడిని. యాప్ గురించి అడగండి లేదా మీ పంట వివరాలను చెప్పండి.</string>
+    <string name="ai_connection_error">AI సేవతో కనెక్ట్ కాలేదు. ఇంటర్నెట్ చెక్ చేయండి.</string>
+    <string name="ai_offline_fallback">ఆఫ్‌లైన్ సహాయకుడు: + పంట నమోదు బటన్‌తో నేరుగా నమోదు చేయవచ్చు.</string>
+    <string name="ai_chip_what_is_kp">KP అంటే ఏమిటి?</string>
+    <string name="ai_chip_verification">ధృవీకరణ</string>
+    <string name="ai_chip_record_sample">40 క్వింటాళ్ళు నమోదు</string>
+    <string name="ai_saved_message">✓ పంట నమోదు సేవ్ అయింది మరియు FPO సింక్ క్యూలో చేర్చబడింది!</string>
+    <string name="ai_saved_toast">పంట డేటాబేస్‌లో సేవ్ అయింది!</string>
+    <string name="ai_processing">AI ప్రాసెస్ చేస్తోంది…</string>
+    <string name="ai_draft_farm">• పొలం: %1$s</string>
+    <string name="ai_draft_crop">• పంట: %1$s (%2$s)</string>
+    <string name="profile_language_updated">భాష నవీకరించబడింది</string>
+    <string name="profile_personal_details">వ్యక్తిగత వివరాలు</string>
+    <string name="profile_consent_title">డేటా భాగస్వామ్య సమ్మతి</string>
+    <string name="profile_consent_desc">మీ పంట వివరాలు బ్యాచ్ ట్రేసబిలిటీ కోసం మీ FPO మరియు అధికృత కొనుగోలుదారులతో మాత్రమే పంచుకోబడతాయి.</string>
+    <string name="login_demo_farmer">⚡ డెమో రైతు: రమేష్ పవార్ (బారామతి)</string>
+    <string name="register_subtitle">మీ FPO తో అనుసంధానమైన డిజిటల్ కిసాన్ పాస్‌పోర్ట్ గుర్తింపు కోసం వివరాలు నమోదు చేయండి.</string>
+    <string name="register_already_account">ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి</string>
+    <string name="val_name_min">దయచేసి మీ పూర్తి పేరు నమోదు చేయండి</string>
+    <string name="val_phone_min">దయచేసి సరైన 10-అంకెల ఫోన్ నంబర్ ఇవ్వండి</string>
+    <string name="val_password_min">పాస్‌వర్డ్ కనీసం 6 అక్షరాలు ఉండాలి</string>
+    <string name="val_village_req">దయచేసి మీ గ్రామం పేరు నమోదు చేయండి</string>
+</resources>

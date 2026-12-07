@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">കിസാൻ പാസ്പോർട്ട്</string>
+    <string name="app_tagline">കാർഷിക തിരിച്ചറിയൽ, ഇടപാട് &amp; ട്രേസബിലിറ്റി</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ഹോം</string>
+    <string name="nav_farms">എന്റെ കൃഷിയിടങ്ങൾ</string>
+    <string name="nav_harvest">വിളവെടുപ്പ്</string>
+    <string name="nav_transactions">പേയ്‌മെന്റുകൾ</string>
+    <string name="nav_profile">പ്രൊഫൈൽ</string>
+    <string name="nav_ai_assistant">AI സഹായി</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">കിസാൻ പാസ്പോർട്ട്</string>
+    <string name="home_quick_actions">വേഗത്തിലുള്ള പ്രവർത്തനങ്ങൾ</string>
+    <string name="home_record_harvest">വിളവെടുപ്പ് രേഖപ്പെടുത്തുക</string>
+    <string name="home_add_farm">കൃഷിയിടം ചേർക്കുക</string>
+    <string name="home_overview">കൃഷിയിട ചുരുക്കം</string>
+    <string name="home_total_farms">രജിസ്റ്റർ ചെയ്ത കൃഷിയിടങ്ങൾ</string>
+    <string name="home_total_harvest">രേഖപ്പെടുത്തിയ വിളവെടുപ്പ്</string>
+    <string name="home_under_review">പരിശോധനയിൽ</string>
+    <string name="home_verified">സാക്ഷ്യപ്പെടുത്തിയത്</string>
+    <string name="home_recent_payments">സമീപകാല പേയ്‌മെന്റുകൾ</string>
+    <string name="home_payments_desc">FPO ഓർഡർ വഴി നേരിട്ട് ബാങ്കിലേക്ക്</string>
+    <string name="home_pending_sync_title">ഓഫ്‌ലൈൻ സിങ്ക് ബാക്കിയുണ്ട്</string>
+    <string name="home_pending_sync_desc">%1$d വിളവെടുപ്പ് രേഖ(കൾ) ഫോണിൽ സേവ് ചെയ്തു.</string>
+    <string name="home_sync_now">ഇപ്പോൾ സിങ്ക് ചെയ്യുക</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">എന്റെ കൃഷിയിടങ്ങൾ</string>
+    <string name="farm_add_title">പുതിയ കൃഷിയിടം രജിസ്റ്റർ ചെയ്യുക</string>
+    <string name="farm_name_label">കൃഷിയിടത്തിന്റെ പേര്</string>
+    <string name="farm_crop_label">പ്രധാന വിള (ഉദാ. സോയാബീൻ)</string>
+    <string name="farm_area_label">വിസ്തീർണ്ണം</string>
+    <string name="farm_unit_label">യൂണിറ്റ് (ഏക്കർ/സെന്റ്)</string>
+    <string name="farm_village_label">ഗ്രാമം</string>
+    <string name="farm_district_label">ജില്ല</string>
+    <string name="farm_gps_title">GPS സ്ഥാനം</string>
+    <string name="farm_gps_capture">GPS എടുക്കുക</string>
+    <string name="farm_save_button">കൃഷിയിടം സേവ് ചെയ്യുക</string>
+    <string name="farm_empty">കൃഷിയിടങ്ങൾ ഒന്നും ചേർത്തിട്ടില്ല. + അമർത്തുക.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">എന്റെ വിളവെടുപ്പ് രേഖകൾ</string>
+    <string name="harvest_add_title">വിളവും വിളവെടുപ്പും രേഖപ്പെടുത്തുക</string>
+    <string name="harvest_offline_banner">ഓഫ്‌ലൈൻ മോഡ്: ഇന്റർനെറ്റ് ഇല്ലാതെയും വിവരങ്ങൾ സുരക്ഷിതമായി സേവ് ചെയ്യപ്പെടും.</string>
+    <string name="harvest_crop_label">വിളയുടെ പേര്</string>
+    <string name="harvest_variety_label">ഇനം (ഉദാ. JS-335)</string>
+    <string name="harvest_quantity_label">അളവ്</string>
+    <string name="harvest_unit_label">യൂണിറ്റ് (ക്വിന്റൽ/കിലോ)</string>
+    <string name="harvest_farm_label">ബന്ധപ്പെട്ട കൃഷിയിടം</string>
+    <string name="harvest_gps_label">പാടം GPS സ്ഥാനം</string>
+    <string name="harvest_gps_tag">GPS ടാഗ്</string>
+    <string name="harvest_notes_label">ഗുണനിലവാര കുറിപ്പുകൾ</string>
+    <string name="harvest_save_button">സേവ് ചെയ്ത് സിങ്ക് ചെയ്യുക</string>
+    <string name="harvest_voice_hint">സംസാരിക്കാൻ മൈക്ക് ടാപ്പ് ചെയ്യുക</string>
+    <string name="harvest_empty">വിളവെടുപ്പ് രേഖകളില്ല. + അമർത്തി ചേർക്കുക.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">സിങ്ക് ചെയ്തു</string>
+    <string name="status_pending_sync">സിങ്ക് ബാക്കി</string>
+    <string name="status_sync_failed">സിങ്ക് പരാജയപ്പെട്ടു</string>
+    <string name="status_under_review">പരിശോധനയിൽ</string>
+    <string name="status_verified">FPO സാക്ഷ്യപ്പെടുത്തി</string>
+    <string name="status_rejected">നിരസിച്ചു</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">കേൾക്കുന്നു… ഇപ്പോൾ സംസാരിക്കുക</string>
+    <string name="voice_permission_required">ശബ്ദ ഇൻപുട്ടിന് മൈക്രോഫോൺ അനുമതി ആവശ്യമാണ്</string>
+    <string name="voice_error">ശബ്ദ തിരിച്ചറിയൽ ലഭ്യമല്ല</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">കിസാൻ AI സഹായി</string>
+    <string name="ai_subtitle">ചോദ്യം ചോദിക്കുക അല്ലെങ്കിൽ വിളവെടുപ്പ് പറയുക</string>
+    <string name="ai_placeholder">ചോദ്യം അല്ലെങ്കിൽ വിളവെടുപ്പ് വിവരങ്ങൾ നൽകുക…</string>
+    <string name="ai_draft_ready">ഡ്രാഫ്റ്റ് വിളവെടുപ്പ് തയ്യാർ</string>
+    <string name="ai_confirm_button">ഉറപ്പാക്കി രേഖപ്പെടുത്തുക</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">എന്റെ പേയ്‌മെന്റ് രസീതുകൾ</string>
+    <string name="transactions_empty">പേയ്‌മെന്റ് ഇടപാടുകൾ ഒന്നുമില്ല.</string>
+    <string name="transactions_method">രീതി: %1$s</string>
+    <string name="transactions_ref">UTR / റഫറൻസ്: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">കർഷക ഡിജിറ്റൽ പാസ്പോർട്ട്</string>
+    <string name="profile_farmer_id">കർഷക ID</string>
+    <string name="profile_location">സ്ഥലം: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">മൊബൈൽ: %1$s</string>
+    <string name="profile_language">തിരഞ്ഞെടുത്ത ഭാഷ</string>
+    <string name="profile_logout">സൈൻ ഔട്ട്</string>
+
+    <!-- Auth -->
+    <string name="login_title">കർഷക ലോഗിൻ</string>
+    <string name="login_phone">മൊബൈൽ നമ്പർ (10 അക്കം)</string>
+    <string name="login_password">പാസ്‌വേഡ്</string>
+    <string name="login_button">സൈൻ ഇൻ</string>
+    <string name="login_no_account">പുതിയ കർഷകനാണോ? ഇവിടെ രജിസ്റ്റർ ചെയ്യുക</string>
+    <string name="register_title">കർഷക രജിസ്ട്രേഷൻ</string>
+    <string name="register_name">മുഴുവൻ പേര്</string>
+    <string name="register_village">ഗ്രാമം</string>
+    <string name="register_district">ജില്ല</string>
+    <string name="register_button">കർഷക അക്കൗണ്ട് തുറക്കുക</string>
+
+    <!-- Extensions -->
+    <string name="common_view_all">എല്ലാം കാണുക</string>
+    <string name="common_unknown">അജ്ഞാതം</string>
+    <string name="common_state">സംസ്ഥാനം</string>
+    <string name="farm_add_fab">കൃഷിയിടം ചേർക്കുക</string>
+    <string name="farm_empty_title">കൃഷിയിടങ്ങൾ രജിസ്റ്റർ ചെയ്തിട്ടില്ല</string>
+    <string name="farm_area_value">വിസ്തീർണ്ണം: %1$s %2$s</string>
+    <string name="farm_village_value">ഗ്രാമം: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS ഇതുവരെ എടുത്തിട്ടില്ല</string>
+    <string name="farm_gps_tagged">കൃഷിയിടം GPS അടയാളപ്പെടുത്തി!</string>
+    <string name="harvest_pending_sync_banner">%1$d രേഖ(കൾ) സെർവർ സിങ്കിനായി കാത്തിരിക്കുന്നു</string>
+    <string name="harvest_all_synced_banner">എല്ലാ രേഖകളും സെർവറുമായി സിങ്ക് ചെയ്തു</string>
+    <string name="harvest_offline_pending_id">ഓഫ്‌ലൈൻ ബാക്കി ID</string>
+    <string name="harvest_farm_plot_prefix">കൃഷിയിടം: %1$s</string>
+    <string name="harvest_geo_tagged">ജിയോ-ടാഗ്ഡ്</string>
+    <string name="harvest_qr_trace_prefix">QR ട്രേസ്: %1$s</string>
+    <string name="harvest_view_certificate">സർട്ടിഫിക്കറ്റ് കാണുക</string>
+    <string name="harvest_gps_not_captured">GPS ഇല്ല</string>
+    <string name="harvest_gps_updated">പാടം GPS പുതുക്കി!</string>
+    <string name="harvest_voice_recognized">ശബ്ദം തിരിച്ചറിഞ്ഞു!</string>
+    <string name="voice_unavailable">ഈ ഉപകരണത്തിൽ ശബ്ദ തിരിച്ചറിയൽ ലഭ്യമല്ല</string>
+    <string name="voice_service_unavailable">ശബ്ദ സേവനം ലഭ്യമല്ല</string>
+    <string name="voice_no_match">ശബ്ദം കണ്ടെത്താനായില്ല. വ്യക്തമായി സംസാരിക്കുക.</string>
+    <string name="voice_network_error">ശബ്ദ തിരിച്ചറിയൽ നെറ്റ്‌വർക്ക് പിശക്.</string>
+    <string name="voice_audio_error">ഓഡിയോ റെക്കോർഡിംഗ് പിശക്.</string>
+    <string name="voice_paused">ശബ്ദ തിരിച്ചറിയൽ നിർത്തി.</string>
+    <string name="voice_unrecognized">വാക്കുകൾ തിരിച്ചറിയാൻ കഴിഞ്ഞില്ല</string>
+    <string name="voice_start_failed">ശബ്ദ തിരിച്ചറിയൽ തുടങ്ങാനായില്ല</string>
+    <string name="ai_welcome">നമസ്കാരം! ഞാൻ നിങ്ങളുടെ കിസാൻ AI സഹായിയാണ്. ആപ്പിനെക്കുറിച്ച് ചോദിക്കാം അല്ലെങ്കിൽ വിളവെടുപ്പ് രേഖപ്പെടുത്താം.</string>
+    <string name="ai_connection_error">AI സേവനവുമായി ബന്ധപ്പെടാനായില്ല.</string>
+    <string name="ai_offline_fallback">ഓഫ്‌ലൈൻ സഹായി: + വിളവെടുപ്പ് രേഖപ്പെടുത്തുക ബട്ടൺ ഉപയോഗിച്ച് നേരിട്ട് രേഖപ്പെടുത്താം.</string>
+    <string name="ai_chip_what_is_kp">KP എന്താണ്?</string>
+    <string name="ai_chip_verification">പരിശോധന</string>
+    <string name="ai_chip_record_sample">40 ക്വിന്റൽ രേഖപ്പെടുത്തുക</string>
+    <string name="ai_saved_message">✓ വിളവെടുപ്പ് രേഖ സേവ് ചെയ്യുകയും FPO സിങ്കിനായി ക്യൂ ചെയ്യുകയും ചെയ്തു!</string>
+    <string name="ai_saved_toast">വിളവെടുപ്പ് ഡാറ്റാബേസിൽ സേവ് ചെയ്തു!</string>
+    <string name="ai_processing">AI പ്രോസസ്സ് ചെയ്യുന്നു…</string>
+    <string name="ai_draft_farm">• കൃഷിയിടം: %1$s</string>
+    <string name="ai_draft_crop">• വിള: %1$s (%2$s)</string>
+    <string name="profile_language_updated">ഭാഷ പുതുക്കി</string>
+    <string name="profile_personal_details">വ്യക്തിഗത വിവരങ്ങൾ</string>
+    <string name="profile_consent_title">ഡാറ്റ പങ്കിടൽ സമ്മതം</string>
+    <string name="profile_consent_desc">നിങ്ങളുടെ വിളവെടുപ്പ് രേഖകൾ ബാച്ച് ട്രേസബിലിറ്റിക്കായി നിങ്ങളുടെ FPO യുമായി മാത്രമേ പങ്കിടുകയുള്ളൂ.</string>
+    <string name="login_demo_farmer">⚡ ഡെമോ കർഷകൻ: രമേശ് പവാർ (ബാരാമതി)</string>
+    <string name="register_subtitle">നിങ്ങളുടെ FPO യുമായി ബന്ധിപ്പിച്ച ഡിജിറ്റൽ കിസാൻ പാസ്പോർട്ട് സൃഷ്ടിക്കാൻ വിവരങ്ങൾ നൽകുക.</string>
+    <string name="register_already_account">ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? സൈൻ ഇൻ ചെയ്യുക</string>
+    <string name="val_name_min">ദയവായി നിങ്ങളുടെ മുഴുവൻ പേര് നൽകുക</string>
+    <string name="val_phone_min">ശരിയായ 10 അക്ക ഫോൺ നമ്പർ നൽകുക</string>
+    <string name="val_password_min">പാസ്‌വേഡ് കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ ആയിരിക്കണം</string>
+    <string name="val_village_req">ദയവായി നിങ്ങളുടെ ഗ്രാമത്തിന്റെ പേര് നൽകുക</string>
+</resources>

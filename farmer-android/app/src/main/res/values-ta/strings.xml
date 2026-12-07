@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">கிசான் பாஸ்போர்ட்</string>
+    <string name="app_tagline">வேளாண் அடையாளம், பரிவர்த்தனை &amp; தடமறிதல்</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_farms">என் பண்ணைகள்</string>
+    <string name="nav_harvest">அறுவடை</string>
+    <string name="nav_transactions">கட்டணங்கள்</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+    <string name="nav_ai_assistant">AI உதவியாளர்</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">கிசான் பாஸ்போர்ட்</string>
+    <string name="home_quick_actions">விரைவு செயல்கள்</string>
+    <string name="home_record_harvest">அறுவடை பதிவு செய்</string>
+    <string name="home_add_farm">பண்ணை சேர்க்கவும்</string>
+    <string name="home_overview">பண்ணை சுருக்கம்</string>
+    <string name="home_total_farms">பதிவு செய்த பண்ணைகள்</string>
+    <string name="home_total_harvest">பதிவான அறுவடை</string>
+    <string name="home_under_review">மதிப்பாய்வில்</string>
+    <string name="home_verified">சரிபார்க்கப்பட்டது</string>
+    <string name="home_recent_payments">சமீபத்திய கட்டணங்கள்</string>
+    <string name="home_payments_desc">FPO வாங்குபவர் ஆணை மூலம் வங்கியில் தீர்வு</string>
+    <string name="home_pending_sync_title">ஆஃப்லைன் ஒத்திசைவு நிலுவையில்</string>
+    <string name="home_pending_sync_desc">%1$d அறுவடை பதிவு(கள்) உள்ளூரில் சேமிக்கப்பட்டன.</string>
+    <string name="home_sync_now">இப்போது ஒத்திசைக்கவும்</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">என் பண்ணை நிலங்கள்</string>
+    <string name="farm_add_title">புதிய பண்ணை நிலம் பதிவு</string>
+    <string name="farm_name_label">பண்ணை பெயர்</string>
+    <string name="farm_crop_label">முதன்மை பயிர் (எ.கா. சோயாபீன்)</string>
+    <string name="farm_area_label">பரப்பளவு</string>
+    <string name="farm_unit_label">அலகு (ஏக்கர்/குந்தா)</string>
+    <string name="farm_village_label">கிராமம்</string>
+    <string name="farm_district_label">மாவட்டம்</string>
+    <string name="farm_gps_title">GPS இடம்</string>
+    <string name="farm_gps_capture">GPS எடு</string>
+    <string name="farm_save_button">பண்ணையை சேமி</string>
+    <string name="farm_empty">இன்னும் பண்ணைகள் இல்லை. + அழுத்தி சேர்க்கவும்.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">என் அறுவடை பதிவுகள்</string>
+    <string name="harvest_add_title">விளைச்சல் &amp; அறுவடை பதிவு</string>
+    <string name="harvest_offline_banner">ஆஃப்லைன் பயன்முறை: இணையம் இல்லாமலும் தரவு பாதுகாப்பாக சேமிக்கப்படும்.</string>
+    <string name="harvest_crop_label">பயிர் பெயர்</string>
+    <string name="harvest_variety_label">ரகம் (எ.கா. JS-335)</string>
+    <string name="harvest_quantity_label">அளவு</string>
+    <string name="harvest_unit_label">அலகு (குவிண்டால்/கிலோ)</string>
+    <string name="harvest_farm_label">தொடர்புடைய பண்ணை</string>
+    <string name="harvest_gps_label">வயல் GPS இடம்</string>
+    <string name="harvest_gps_tag">GPS குறி</string>
+    <string name="harvest_notes_label">தரம் &amp; களம் குறிப்புகள்</string>
+    <string name="harvest_save_button">சேமித்து ஒத்திசை</string>
+    <string name="harvest_voice_hint">பேச மைக்ரோஃபோனை தட்டவும்</string>
+    <string name="harvest_empty">அறுவடை பதிவுகள் இல்லை. + தட்டி சேர்க்கவும்.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">ஒத்திசைக்கப்பட்டது</string>
+    <string name="status_pending_sync">ஒத்திசைவு நிலுவை</string>
+    <string name="status_sync_failed">ஒத்திசைவு தோல்வி</string>
+    <string name="status_under_review">மதிப்பாய்வில்</string>
+    <string name="status_verified">FPO சரிபார்த்தது</string>
+    <string name="status_rejected">நிராகரிக்கப்பட்டது</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">கேட்கிறது… இப்போது பேசுங்கள்</string>
+    <string name="voice_permission_required">குரல் உள்ளீட்டிற்கு மைக்ரோஃபோன் அனுமதி தேவை</string>
+    <string name="voice_error">குரல் அடையாளம் கிடைக்கவில்லை</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">கிசான் AI உதவியாளர்</string>
+    <string name="ai_subtitle">கேள்வி கேளுங்கள் அல்லது அறுவடையை சொல்லுங்கள்</string>
+    <string name="ai_placeholder">கேள்வி அல்லது அறுவடை விவரம் உள்ளிடவும்…</string>
+    <string name="ai_draft_ready">வரைவு அறுவடை தயார்</string>
+    <string name="ai_confirm_button">உறுதிப்படுத்தி பதிவு செய்</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">என் கட்டண ரசீதுகள்</string>
+    <string name="transactions_empty">கட்டண பரிவர்த்தனைகள் எதுவும் இல்லை.</string>
+    <string name="transactions_method">முறை: %1$s</string>
+    <string name="transactions_ref">UTR / குறிப்பு: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">விவசாயி அடையாள பாஸ்போர்ட்</string>
+    <string name="profile_farmer_id">விவசாயி ID</string>
+    <string name="profile_location">இடம்: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">மொபைல்: %1$s</string>
+    <string name="profile_language">விருப்ப மொழி</string>
+    <string name="profile_logout">வெளியேறு</string>
+
+    <!-- Auth -->
+    <string name="login_title">விவசாயி உள்நுழைவு</string>
+    <string name="login_phone">மொபைல் எண் (10 இலக்கம்)</string>
+    <string name="login_password">கடவுச்சொல்</string>
+    <string name="login_button">உள்நுழைக</string>
+    <string name="login_no_account">புதிய விவசாயியா? இங்கே பதிவு செய்க</string>
+    <string name="register_title">விவசாயி பதிவு</string>
+    <string name="register_name">முழு பெயர்</string>
+    <string name="register_village">கிராமம்</string>
+    <string name="register_district">மாவட்டம்</string>
+    <string name="register_button">விவசாயி கணக்கு உருவாக்கு</string>
+
+    <!-- Extensions -->
+    <string name="common_view_all">அனைத்தும்</string>
+    <string name="common_unknown">தெரியாதது</string>
+    <string name="common_state">மாநிலம்</string>
+    <string name="farm_add_fab">பண்ணை சேர்</string>
+    <string name="farm_empty_title">பண்ணை பதிவு இல்லை</string>
+    <string name="farm_area_value">பரப்பு: %1$s %2$s</string>
+    <string name="farm_village_value">கிராமம்: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS இன்னும் எடுக்கப்படவில்லை</string>
+    <string name="farm_gps_tagged">பண்ணை GPS குறிக்கப்பட்டது!</string>
+    <string name="harvest_pending_sync_banner">%1$d பதிவு(கள்) ஒத்திசைவுக்கு நிலுவையில்</string>
+    <string name="harvest_all_synced_banner">அனைத்து பதிவுகளும் சேவையகத்துடன் ஒத்திசைக்கப்பட்டன</string>
+    <string name="harvest_offline_pending_id">ஆஃப்லைன் நிலுவை ID</string>
+    <string name="harvest_farm_plot_prefix">பண்ணை: %1$s</string>
+    <string name="harvest_geo_tagged">GPS இணைக்கப்பட்டது</string>
+    <string name="harvest_qr_trace_prefix">QR தடமறிதல்: %1$s</string>
+    <string name="harvest_view_certificate">சான்றிதழ் பார்</string>
+    <string name="harvest_gps_not_captured">GPS இல்லை</string>
+    <string name="harvest_gps_updated">வயல் GPS புதுப்பிக்கப்பட்டது!</string>
+    <string name="harvest_voice_recognized">குரல் உள்ளீடு அடையாளம் காணப்பட்டது!</string>
+    <string name="voice_unavailable">இந்த சாதனத்தில் குரல் அடையாளம் இல்லை</string>
+    <string name="voice_service_unavailable">குரல் சேவை கிடைக்கவில்லை</string>
+    <string name="voice_no_match">குரல் கண்டறியப்படவில்லை. தெளிவாக பேசவும்.</string>
+    <string name="voice_network_error">குரல் அடையாள பிணைய பிழை.</string>
+    <string name="voice_audio_error">ஆடியோ பதிவு பிழை.</string>
+    <string name="voice_paused">குரல் அடையாளம் நிறுத்தப்பட்டது.</string>
+    <string name="voice_unrecognized">சொற்களை அடையாளம் காண முடியவில்லை</string>
+    <string name="voice_start_failed">குரல் அடையாளம் தொடங்க முடியவில்லை</string>
+    <string name="ai_welcome">வணக்கம்! நான் உங்கள் கிசான் AI உதவியாளர். செயலியைப் பற்றி கேட்கலாம் அல்லது உங்கள் அறுவடையைப் பதிவு செய்யலாம்.</string>
+    <string name="ai_connection_error">AI சேவையுடன் இணைக்க முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.</string>
+    <string name="ai_offline_fallback">ஆஃப்லைன் உதவியாளர்: + அறுவடை பதிவு செய் பொத்தானால் நேரடியாகப் பதிவு செய்யலாம்.</string>
+    <string name="ai_chip_what_is_kp">KP என்றால் என்ன?</string>
+    <string name="ai_chip_verification">சரிபார்ப்பு</string>
+    <string name="ai_chip_record_sample">40 குவிண்டால் பதிவு</string>
+    <string name="ai_saved_message">✓ அறுவடை பதிவு உள்ளூரில் சேமிக்கப்பட்டு FPO ஒத்திசைவுக்கு வரிசைப்படுத்தப்பட்டது!</string>
+    <string name="ai_saved_toast">அறுவடை தரவுத்தளத்தில் சேமிக்கப்பட்டது!</string>
+    <string name="ai_processing">AI செயலாக்குகிறது…</string>
+    <string name="ai_draft_farm">• பண்ணை: %1$s</string>
+    <string name="ai_draft_crop">• பயிர்: %1$s (%2$s)</string>
+    <string name="profile_language_updated">மொழி புதுப்பிக்கப்பட்டது</string>
+    <string name="profile_personal_details">தனிப்பட்ட விவரங்கள்</string>
+    <string name="profile_consent_title">தரவு பகிர்வு ஒப்புதல்</string>
+    <string name="profile_consent_desc">உங்கள் அறுவடை பதிவுகள் FPO மற்றும் அங்கீகரிக்கப்பட்ட வாங்குபவர்களுடன் மட்டுமே தொகுப்பு தடமறிதலுக்குப் பகிரப்படுகின்றன.</string>
+    <string name="login_demo_farmer">⚡ டெமோ விவசாயி: ரமேஷ் பவார் (பாராமதி)</string>
+    <string name="register_subtitle">உங்கள் FPO உடன் இணைந்த டிஜிட்டல் கிசான் பாஸ்போர்ட் அடையாளத்தை உருவாக்க விவரங்களை உள்ளிடவும்.</string>
+    <string name="register_already_account">ஏற்கனவே கணக்கு உள்ளதா? உள்நுழையவும்</string>
+    <string name="val_name_min">உங்கள் முழுப் பெயரை உள்ளிடவும்</string>
+    <string name="val_phone_min">சரியான 10 இலக்க தொலைபேசி எண்ணை உள்ளிடவும்</string>
+    <string name="val_password_min">கடவுச்சொல் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்</string>
+    <string name="val_village_req">உங்கள் கிராமத்தின் பெயரை உள்ளிடவும்</string>
+</resources>

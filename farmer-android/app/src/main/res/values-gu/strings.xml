@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">કિસાન પાસપોર્ટ</string>
+    <string name="app_tagline">કૃષિ ઓળખ, વ્યવહાર અને ટ્રેસેબિલિટી</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">હોમ</string>
+    <string name="nav_farms">મારા ખેતરો</string>
+    <string name="nav_harvest">પાક</string>
+    <string name="nav_transactions">ચુકવણી</string>
+    <string name="nav_profile">પ્રોફાઇલ</string>
+    <string name="nav_ai_assistant">AI સહાયક</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">કિસાન પાસપોર્ટ</string>
+    <string name="home_quick_actions">ઝડપી ક્રિયાઓ</string>
+    <string name="home_record_harvest">પાક નોંધાવો</string>
+    <string name="home_add_farm">ખેતર ઉમેરો</string>
+    <string name="home_overview">ખેતર સારાંશ</string>
+    <string name="home_total_farms">નોંધાયેલા ખેતરો</string>
+    <string name="home_total_harvest">નોંધાયેલ પાક</string>
+    <string name="home_under_review">સમીક્ષા હેઠળ</string>
+    <string name="home_verified">ચકાસાયેલ</string>
+    <string name="home_recent_payments">તાજેતરની ચુકવણીઓ</string>
+    <string name="home_payments_desc">FPO ઓર્ડર દ્વારા સીધું બેંકમાં</string>
+    <string name="home_pending_sync_title">ઓફલાઇન સિંક બાકી</string>
+    <string name="home_pending_sync_desc">%1$d પાક નોંધણી(ઓ) ફોનમાં સચવાયેલ છે.</string>
+    <string name="home_sync_now">હમણાં સિંક કરો</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">મારા ખેતર પ્લોટ્સ</string>
+    <string name="farm_add_title">નવું ખેતર નોંધાવો</string>
+    <string name="farm_name_label">ખેતરનું નામ</string>
+    <string name="farm_crop_label">મુખ્ય પાક (દા.ત. સોયાબીન)</string>
+    <string name="farm_area_label">વિસ્તાર</string>
+    <string name="farm_unit_label">એકમ (એકર/વીઘા)</string>
+    <string name="farm_village_label">ગામ</string>
+    <string name="farm_district_label">જિલ્લો</string>
+    <string name="farm_gps_title">GPS સ્થાન</string>
+    <string name="farm_gps_capture">GPS લો</string>
+    <string name="farm_save_button">ખેતર સાચવો</string>
+    <string name="farm_empty">હજુ સુધી કોઈ ખેતર નથી. + દબાવી ઉમેરો.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">મારી પાક નોંધણી</string>
+    <string name="harvest_add_title">ઉત્પાદન અને પાક નોંધાવો</string>
+    <string name="harvest_offline_banner">ઓફલાઇન મોડ: ઇન્ટરનેટ વગર પણ માહિતી સુરક્ષિત રીતે સચવાય છે.</string>
+    <string name="harvest_crop_label">પાકનું નામ</string>
+    <string name="harvest_variety_label">જાત (દા.ત. JS-335)</string>
+    <string name="harvest_quantity_label">જથ્થો</string>
+    <string name="harvest_unit_label">એકમ (ક્વિન્ટલ/કિલો)</string>
+    <string name="harvest_farm_label">સંબંધિત ખેતર</string>
+    <string name="harvest_gps_label">ખેતર GPS સ્થાન</string>
+    <string name="harvest_gps_tag">GPS ટેગ</string>
+    <string name="harvest_notes_label">ગુણવત્તા અને થ્રેશિંગ નોંધ</string>
+    <string name="harvest_save_button">સાચવો અને સિંક કરો</string>
+    <string name="harvest_voice_hint">બોલવા માટે માઇક દબાવો</string>
+    <string name="harvest_empty">કોઈ પાક નોંધણી નથી. + દબાવી ઉમેરો.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">સિંક થયેલ</string>
+    <string name="status_pending_sync">સિંક બાકી</string>
+    <string name="status_sync_failed">સિંક નિષ્ફળ</string>
+    <string name="status_under_review">સમીક્ષા હેઠળ</string>
+    <string name="status_verified">FPO પ્રમાણિત</string>
+    <string name="status_rejected">નામંજૂર</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">સાંભળી રહ્યું છે… હવે બોલો</string>
+    <string name="voice_permission_required">વોઇસ ઇનપુટ માટે માઇક્રોફોન પરવાનગી જરૂરી</string>
+    <string name="voice_error">વોઇસ ઓળખ ઉપલબ્ધ નથી</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">કિસાન AI સહાયક</string>
+    <string name="ai_subtitle">પ્રશ્ન પૂછો અથવા પાકની વિગત બોલો</string>
+    <string name="ai_placeholder">પ્રશ્ન અથવા પાકની વિગત લખો…</string>
+    <string name="ai_draft_ready">ડ્રાફ્ટ પાક તૈયાર</string>
+    <string name="ai_confirm_button">ખાતરી કરી નોંધાવો</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">મારી ચુકવણી રસીદો</string>
+    <string name="transactions_empty">હજુ સુધી કોઈ ચુકવણી નથી.</string>
+    <string name="transactions_method">પદ્ધતિ: %1$s</string>
+    <string name="transactions_ref">UTR / સંદર્ભ: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">ખેડૂત ઓળખ પાસપોર્ટ</string>
+    <string name="profile_farmer_id">ખેડૂત ID</string>
+    <string name="profile_location">સ્થળ: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">મોબાઇલ: %1$s</string>
+    <string name="profile_language">પસંદગીની ભાષા</string>
+    <string name="profile_logout">સાઇન આઉટ</string>
+
+    <!-- Auth -->
+    <string name="login_title">ખેડૂત લોગિન</string>
+    <string name="login_phone">મોબાઇલ નંબર (10 અંક)</string>
+    <string name="login_password">પાસવર્ડ</string>
+    <string name="login_button">સાઇન ઇન કરો</string>
+    <string name="login_no_account">નવા ખેડૂત? અહીં નોંધણી કરો</string>
+    <string name="register_title">ખેડૂત નોંધણી</string>
+    <string name="register_name">પૂરું નામ</string>
+    <string name="register_village">ગામ</string>
+    <string name="register_district">જિલ્લો</string>
+    <string name="register_button">ખેડૂત ખાતું બનાવો</string>
+
+    <!-- Extensions -->
+    <string name="common_view_all">બધું જુઓ</string>
+    <string name="common_unknown">અજ્ઞાત</string>
+    <string name="common_state">રાજ્ય</string>
+    <string name="farm_add_fab">ખેતર ઉમેરો</string>
+    <string name="farm_empty_title">કોઈ ખેતર નોંધાયેલ નથી</string>
+    <string name="farm_area_value">વિસ્તાર: %1$s %2$s</string>
+    <string name="farm_village_value">ગામ: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS હજુ લેવાયું નથી</string>
+    <string name="farm_gps_tagged">ખેતરનું GPS ટેગ થયું!</string>
+    <string name="harvest_pending_sync_banner">%1$d નોંધણી(ઓ) સર્વર સિંક માટે બાકી</string>
+    <string name="harvest_all_synced_banner">બધી નોંધણીઓ સર્વર સાથે સિંક છે</string>
+    <string name="harvest_offline_pending_id">ઓફલાઇન બાકી ID</string>
+    <string name="harvest_farm_plot_prefix">ખેતર: %1$s</string>
+    <string name="harvest_geo_tagged">જીઓ-ટેગ્ડ</string>
+    <string name="harvest_qr_trace_prefix">QR ટ્રેસ: %1$s</string>
+    <string name="harvest_view_certificate">પ્રમાણપત્ર જુઓ</string>
+    <string name="harvest_gps_not_captured">GPS નથી</string>
+    <string name="harvest_gps_updated">ખેતરનું GPS અપડેટ થયું!</string>
+    <string name="harvest_voice_recognized">અવાજ ઓળખાયો!</string>
+    <string name="voice_unavailable">આ ઉપકરણમાં વોઇસ ઓળખ નથી</string>
+    <string name="voice_service_unavailable">વોઇસ સેવા ઉપલબ્ધ નથી</string>
+    <string name="voice_no_match">અવાજ મળ્યો નથી. સ્પષ્ટ બોલો.</string>
+    <string name="voice_network_error">વોઇસ ઓળખમાં નેટવર્ક ભૂલ.</string>
+    <string name="voice_audio_error">ઓડિયો રેકોર્ડિંગ ભૂલ.</string>
+    <string name="voice_paused">વોઇસ ઓળખ અટકી છે.</string>
+    <string name="voice_unrecognized">શબ્દો ઓળખી શકાયા નહીં</string>
+    <string name="voice_start_failed">વોઇસ ઓળખ શરૂ થઈ શકી નહીં</string>
+    <string name="ai_welcome">નમસ્તે! હું તમારો કિસાન AI સહાયક છું. એપ વિશે પૂછો અથવા પાકની નોંધણી કરો.</string>
+    <string name="ai_connection_error">AI સેવા સાથે જોડાઈ શકાયું નહીં.</string>
+    <string name="ai_offline_fallback">ઓફલાઇન સહાયક: + પાક નોંધાવો બટનથી સીધી નોંધણી કરી શકાય છે.</string>
+    <string name="ai_chip_what_is_kp">KP શું છે?</string>
+    <string name="ai_chip_verification">ચકાસણી</string>
+    <string name="ai_chip_record_sample">40 ક્વિન્ટલ નોંધો</string>
+    <string name="ai_saved_message">✓ પાક નોંધણી સચવાઈ અને FPO સિંક માટે કતારમાં મુકાઈ!</string>
+    <string name="ai_saved_toast">પાક ડેટાબેઝમાં સચવાયો!</string>
+    <string name="ai_processing">AI પ્રક્રિયા ચાલુ છે…</string>
+    <string name="ai_draft_farm">• ખેતર: %1$s</string>
+    <string name="ai_draft_crop">• પાક: %1$s (%2$s)</string>
+    <string name="profile_language_updated">ભાષા અપડેટ થઈ</string>
+    <string name="profile_personal_details">વ્યક્તિગત વિગતો</string>
+    <string name="profile_consent_title">ડેટા શેરિંગ સંમતિ</string>
+    <string name="profile_consent_desc">તમારી પાક નોંધણીઓ બેચ ટ્રેસેબિલિટી માટે ફક્ત તમારા FPO અને અધિકૃત ખરીદદારો સાથે શેર થાય છે.</string>
+    <string name="login_demo_farmer">⚡ ડેમો ખેડૂત: રમેશ પવાર (બારામતી)</string>
+    <string name="register_subtitle">તમારા FPO સાથે જોડાયેલ ડિજિટલ કિસાન પાસપોર્ટ બનાવવા વિગતો દાખલ કરો.</string>
+    <string name="register_already_account">પહેલેથી ખાતું છે? સાઇન ઇન કરો</string>
+    <string name="val_name_min">કૃપા કરી તમારું પૂરું નામ લખો</string>
+    <string name="val_phone_min">માન્ય 10 અંકનો મોબાઇલ નંબર લખો</string>
+    <string name="val_password_min">પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરોનો હોવો જોઈએ</string>
+    <string name="val_village_req">કૃપા કરી તમારા ગામનું નામ લખો</string>
+</resources>

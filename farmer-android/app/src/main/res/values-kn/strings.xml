@@ -1,0 +1,155 @@
+<resources>
+    <string name="app_name">ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್</string>
+    <string name="app_tagline">ಕೃಷಿ ಗುರುತು, ವಹಿವಾಟು ಮತ್ತು ಟ್ರೇಸಬಿಲಿಟಿ</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">ಮುಖಪುಟ</string>
+    <string name="nav_farms">ನನ್ನ ಹೊಲಗಳು</string>
+    <string name="nav_harvest">ಕೊಯ್ಲು</string>
+    <string name="nav_transactions">ಪಾವತಿಗಳು</string>
+    <string name="nav_profile">ಪ್ರೊಫೈಲ್</string>
+    <string name="nav_ai_assistant">AI ಸಹಾಯಕ</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್</string>
+    <string name="home_quick_actions">ತ್ವರಿತ ಕ್ರಿಯೆಗಳು</string>
+    <string name="home_record_harvest">ಕೊಯ್ಲು ದಾಖಲಿಸಿ</string>
+    <string name="home_add_farm">ಹೊಲ ಸೇರಿಸಿ</string>
+    <string name="home_overview">ಹೊಲದ ಸಾರಾಂಶ</string>
+    <string name="home_total_farms">ನೋಂದಾಯಿತ ಹೊಲಗಳು</string>
+    <string name="home_total_harvest">ದಾಖಲಾದ ಕೊಯ್ಲು</string>
+    <string name="home_under_review">ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ</string>
+    <string name="home_verified">ಪರಿಶೀಲಿಸಲಾಗಿದೆ</string>
+    <string name="home_recent_payments">ಇತ್ತೀಚಿನ ಪಾವತಿಗಳು</string>
+    <string name="home_payments_desc">FPO ಆರ್ಡರ್ ಮೂಲಕ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಪಾವತಿ</string>
+    <string name="home_pending_sync_title">ಆಫ್‌ಲೈನ್ ಸಿಂಕ್ ಬಾಕಿ ಇದೆ</string>
+    <string name="home_pending_sync_desc">%1$d ಕೊಯ್ಲು ದಾಖಲೆ(ಗಳು) ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="home_sync_now">ಈಗ ಸಿಂಕ್ ಮಾಡಿ</string>
+
+    <!-- Farm Management -->
+    <string name="farm_title">ನನ್ನ ಕೃಷಿ ಜಮೀನು</string>
+    <string name="farm_add_title">ಹೊಸ ಹೊಲ ನೋಂದಣಿ</string>
+    <string name="farm_name_label">ಹೊಲದ ಹೆಸರು</string>
+    <string name="farm_crop_label">ಪ್ರಮುಖ ಬೆಳೆ (ಉದಾ. ಸೋಯಾಬೀನ್)</string>
+    <string name="farm_area_label">ವಿಸ್ತೀರ್ಣ</string>
+    <string name="farm_unit_label">ಘಟಕ (ಎಕರೆ/ಗುಂಟೆ)</string>
+    <string name="farm_village_label">ಗ್ರಾಮ</string>
+    <string name="farm_district_label">ಜಿಲ್ಲೆ</string>
+    <string name="farm_gps_title">GPS ಸ್ಥಳ</string>
+    <string name="farm_gps_capture">GPS ಪಡೆಯಿರಿ</string>
+    <string name="farm_save_button">ಹೊಲ ಉಳಿಸಿ</string>
+    <string name="farm_empty">ಇನ್ನೂ ಹೊಲಗಳಿಲ್ಲ. + ಒತ್ತಿ ಸೇರಿಸಿ.</string>
+
+    <!-- Harvest Management -->
+    <string name="harvest_title">ನನ್ನ ಕೊಯ್ಲು ದಾಖಲೆಗಳು</string>
+    <string name="harvest_add_title">ಬೆಳೆ ಮತ್ತು ಕೊಯ್ಲು ದಾಖಲಿಸಿ</string>
+    <string name="harvest_offline_banner">ಆಫ್‌ಲೈನ್ ಮೋಡ್: ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಿದ್ದರೂ ದಾಖಲೆ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="harvest_crop_label">ಬೆಳೆ ಹೆಸರು</string>
+    <string name="harvest_variety_label">ತಳಿ (ಉದಾ. JS-335)</string>
+    <string name="harvest_quantity_label">ಪ್ರಮಾಣ</string>
+    <string name="harvest_unit_label">ಘಟಕ (ಕ್ವಿಂಟಾಲ್/ಕೆಜಿ)</string>
+    <string name="harvest_farm_label">ಸಂಬಂಧಿತ ಹೊಲ</string>
+    <string name="harvest_gps_label">ಕ್ಷೇತ್ರ GPS ಸ್ಥಳ</string>
+    <string name="harvest_gps_tag">GPS ಟ್ಯಾಗ್</string>
+    <string name="harvest_notes_label">ಗುಣಮಟ್ಟ ಮತ್ತು ಒಕ್ಕಣೆ ಟಿಪ್ಪಣಿ</string>
+    <string name="harvest_save_button">ಉಳಿಸಿ ಮತ್ತು ಸಿಂಕ್ ಮಾಡಿ</string>
+    <string name="harvest_voice_hint">ಮಾತನಾಡಲು ಮೈಕ್ ಒತ್ತಿ</string>
+    <string name="harvest_empty">ಕೊಯ್ಲು ದಾಖಲೆಗಳಿಲ್ಲ. + ಒತ್ತಿ ಸೇರಿಸಿ.</string>
+
+    <!-- Sync & Status -->
+    <string name="status_synced">ಸಿಂಕ್ ಆಗಿದೆ</string>
+    <string name="status_pending_sync">ಸಿಂಕ್ ಬಾಕಿ</string>
+    <string name="status_sync_failed">ಸಿಂಕ್ ವಿಫಲ</string>
+    <string name="status_under_review">ಪರಿಶೀಲನೆಯಲ್ಲಿ</string>
+    <string name="status_verified">FPO ಪರಿಶೀಲಿಸಿದೆ</string>
+    <string name="status_rejected">ತಿರಸ್ಕರಿಸಲಾಗಿದೆ</string>
+
+    <!-- Voice Input -->
+    <string name="voice_listening">ಆಲಿಸುತ್ತಿದೆ… ಈಗ ಮಾತನಾಡಿ</string>
+    <string name="voice_permission_required">ಧ್ವನಿ ಇನ್‌ಪುಟ್‌ಗೆ ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಬೇಕು</string>
+    <string name="voice_error">ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ</string>
+
+    <!-- AI Assistant -->
+    <string name="ai_title">ಕಿಸಾನ್ AI ಸಹಾಯಕ</string>
+    <string name="ai_subtitle">ಪ್ರಶ್ನೆ ಕೇಳಿ ಅಥವಾ ಕೊಯ್ಲು ವಿವರ ಹೇಳಿ</string>
+    <string name="ai_placeholder">ಪ್ರಶ್ನೆ ಅಥವಾ ಕೊಯ್ಲು ವಿವರ ನಮೂದಿಸಿ…</string>
+    <string name="ai_draft_ready">ಕರಡು ಕೊಯ್ಲು ಸಿದ್ಧ</string>
+    <string name="ai_confirm_button">ದೃಢೀಕರಿಸಿ ದಾಖಲಿಸಿ</string>
+
+    <!-- Transactions -->
+    <string name="transactions_title">ನನ್ನ ಪಾವತಿ ರಸೀದಿಗಳು</string>
+    <string name="transactions_empty">ಯಾವುದೇ ಪಾವತಿ ವಹಿವಾಟುಗಳಿಲ್ಲ.</string>
+    <string name="transactions_method">ವಿಧಾನ: %1$s</string>
+    <string name="transactions_ref">UTR / ಉಲ್ಲೇಖ: %1$s</string>
+
+    <!-- Profile & Language -->
+    <string name="profile_title">ರೈತರ ಡಿಜಿಟಲ್ ಪಾಸ್‌ಪೋರ್ಟ್</string>
+    <string name="profile_farmer_id">ರೈತ ID</string>
+    <string name="profile_location">ಸ್ಥಳ: %1$s, %2$s, %3$s</string>
+    <string name="profile_mobile">ಮೊಬೈಲ್: %1$s</string>
+    <string name="profile_language">ಆದ್ಯತೆಯ ಭಾಷೆ</string>
+    <string name="profile_logout">ಸೈನ್ ಔಟ್</string>
+
+    <!-- Auth -->
+    <string name="login_title">ರೈತ ಲಾಗಿನ್</string>
+    <string name="login_phone">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ (10 ಅಂಕೆ)</string>
+    <string name="login_password">ಪಾಸ್‌ವರ್ಡ್</string>
+    <string name="login_button">ಸೈನ್ ಇನ್</string>
+    <string name="login_no_account">ಹೊಸ ರೈತರಾ? ಇಲ್ಲಿ ನೋಂದಾಯಿಸಿ</string>
+    <string name="register_title">ರೈತ ನೋಂದಣಿ</string>
+    <string name="register_name">ಪೂರ್ಣ ಹೆಸರು</string>
+    <string name="register_village">ಗ್ರಾಮ</string>
+    <string name="register_district">ಜಿಲ್ಲೆ</string>
+    <string name="register_button">ರೈತ ಖಾತೆ ತೆರೆಯಿರಿ</string>
+
+    <!-- Extensions -->
+    <string name="common_view_all">ಎಲ್ಲಾ ನೋಡಿ</string>
+    <string name="common_unknown">ತಿಳಿದಿಲ್ಲ</string>
+    <string name="common_state">ರಾಜ್ಯ</string>
+    <string name="farm_add_fab">ಹೊಲ ಸೇರಿಸಿ</string>
+    <string name="farm_empty_title">ಯಾವುದೇ ಹೊಲ ನೋಂದಾಯಿಸಿಲ್ಲ</string>
+    <string name="farm_area_value">ವಿಸ್ತೀರ್ಣ: %1$s %2$s</string>
+    <string name="farm_village_value">ಗ್ರಾಮ: %1$s, %2$s</string>
+    <string name="farm_gps_not_captured">GPS ಇನ್ನೂ ಪಡೆಯಲಾಗಿಲ್ಲ</string>
+    <string name="farm_gps_tagged">ಹೊಲದ GPS ಗಡಿ ಗುರುತಿಸಲಾಗಿದೆ!</string>
+    <string name="harvest_pending_sync_banner">%1$d ದಾಖಲೆ(ಗಳು) ಸರ್ವರ್ ಸಿಂಕ್‌ಗೆ ಬಾಕಿ</string>
+    <string name="harvest_all_synced_banner">ಎಲ್ಲಾ ದಾಖಲೆಗಳು ಸರ್ವರ್‌ನೊಂದಿಗೆ ಸಿಂಕ್ ಆಗಿವೆ</string>
+    <string name="harvest_offline_pending_id">ಆಫ್‌ಲೈನ್ ಬಾಕಿ ID</string>
+    <string name="harvest_farm_plot_prefix">ಹೊಲ: %1$s</string>
+    <string name="harvest_geo_tagged">ಜಿಯೋ-ಟ್ಯಾಗ್</string>
+    <string name="harvest_qr_trace_prefix">QR ಟ್ರೇಸ್: %1$s</string>
+    <string name="harvest_view_certificate">ಪ್ರಮಾಣಪತ್ರ ನೋಡಿ</string>
+    <string name="harvest_gps_not_captured">GPS ಇಲ್ಲ</string>
+    <string name="harvest_gps_updated">ಕ್ಷೇತ್ರ GPS ನವೀಕರಿಸಲಾಗಿದೆ!</string>
+    <string name="harvest_voice_recognized">ಧ್ವನಿ ಗುರುತಿಸಲಾಗಿದೆ!</string>
+    <string name="voice_unavailable">ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಇಲ್ಲ</string>
+    <string name="voice_service_unavailable">ಧ್ವನಿ ಸೇವೆ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="voice_no_match">ಧ್ವನಿ ಪತ್ತೆಯಾಗಲಿಲ್ಲ. ಸ್ಪಷ್ಟವಾಗಿ ಮಾತನಾಡಿ.</string>
+    <string name="voice_network_error">ಧ್ವನಿ ನೆಟ್‌ವರ್ಕ್ ದೋಷ.</string>
+    <string name="voice_audio_error">ಆಡಿಯೋ ರೆಕಾರ್ಡಿಂಗ್ ದೋಷ.</string>
+    <string name="voice_paused">ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ವಿರಾಮದಲ್ಲಿದೆ.</string>
+    <string name="voice_unrecognized">ಪದಗಳನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="voice_start_failed">ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ</string>
+    <string name="ai_welcome">ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಕಿಸಾನ್ AI ಸಹಾಯಕ. ಅಪ್ಲಿಕೇಶನ್ ಬಗ್ಗೆ ಕೇಳಿ ಅಥವಾ ಕೊಯ್ಲು ದಾಖಲಿಸಿ.</string>
+    <string name="ai_connection_error">AI ಸೇವೆಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="ai_offline_fallback">ಆಫ್‌ಲೈನ್ ಸಹಾಯಕ: + ಕೊಯ್ಲು ದಾಖಲಿಸಿ ಬಟನ್ ಮೂಲಕ ನೇರವಾಗಿ ದಾಖಲಿಸಬಹುದು.</string>
+    <string name="ai_chip_what_is_kp">KP ಎಂದರೇನು?</string>
+    <string name="ai_chip_verification">ಪರಿಶೀಲನೆ</string>
+    <string name="ai_chip_record_sample">40 ಕ್ವಿಂಟಾಲ್ ದಾಖಲಿಸಿ</string>
+    <string name="ai_saved_message">✓ ಕೊಯ್ಲು ದಾಖಲೆ ಉಳಿಸಲಾಗಿದೆ ಮತ್ತು FPO ಸಿಂಕ್‌ಗೆ ಕ್ಯೂ ಮಾಡಲಾಗಿದೆ!</string>
+    <string name="ai_saved_toast">ಕೊಯ್ಲು ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ!</string>
+    <string name="ai_processing">AI ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ…</string>
+    <string name="ai_draft_farm">• ಹೊಲ: %1$s</string>
+    <string name="ai_draft_crop">• ಬೆಳೆ: %1$s (%2$s)</string>
+    <string name="profile_language_updated">ಭಾಷೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="profile_personal_details">ವೈಯಕ್ತಿಕ ವಿವರಗಳು</string>
+    <string name="profile_consent_title">ಡೇಟಾ ಹಂಚಿಕೆ ಸಮ್ಮತಿ</string>
+    <string name="profile_consent_desc">ನಿಮ್ಮ ಕೊಯ್ಲು ದಾಖಲೆಗಳನ್ನು ಬ್ಯಾಚ್ ಟ್ರೇಸಬಿಲಿಟಿಗಾಗಿ ನಿಮ್ಮ FPO ಮತ್ತು ಅಧಿಕೃತ ಖರೀದಿದಾರರೊಂದಿಗೆ ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.</string>
+    <string name="login_demo_farmer">⚡ ಡೆಮೊ ರೈತ: ರಮೇಶ್ ಪವಾರ್ (ಬಾರಾಮತಿ)</string>
+    <string name="register_subtitle">ನಿಮ್ಮ FPO ಗೆ ಲಿಂಕ್ ಆದ ಡಿಜಿಟಲ್ ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್ ರಚಿಸಲು ವಿವರ ನಮೂದಿಸಿ.</string>
+    <string name="register_already_account">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="val_name_min">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="val_phone_min">ಸರಿಯಾದ 10-ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ</string>
+    <string name="val_password_min">ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು</string>
+    <string name="val_village_req">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಗ್ರಾಮದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+</resources>

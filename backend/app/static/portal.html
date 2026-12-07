@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kisan Passport — Agricultural Transaction & Traceability Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col justify-between">
+
+  <!-- Main Navigation Header -->
+  <header class="bg-emerald-950 text-white shadow-md border-b border-emerald-900 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center font-extrabold text-white text-lg shadow-sm">
+          KP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight" id="header-brand-title">किसान पासपोर्ट — Kisan Passport</h1>
+            <span class="text-3xs font-bold uppercase tracking-wider bg-emerald-800 text-emerald-200 px-2 py-0.5 rounded">Phase 2 Integrated</span>
+          </div>
+          <p class="text-xs text-emerald-300" id="header-brand-subtitle">Agricultural Transaction, Identity & Traceability Platform</p>
+        </div>
+      </div>
+
+      <!-- Controls: Language Selector + Auth & Session Status -->
+      <div class="flex items-center space-x-3 text-xs">
+        <!-- Language Selector (10 Indian & English Languages) -->
+        <div class="flex items-center bg-emerald-900/80 rounded-xl px-2 py-1 border border-emerald-800">
+          <label for="portal-lang-select" class="sr-only">Language</label>
+          <select id="portal-lang-select" onchange="setLanguage(this.value)" class="bg-transparent text-white font-bold text-xs outline-none cursor-pointer pr-1">
+            <option value="en" class="text-slate-900 bg-white">English (EN)</option>
+            <option value="hi" class="text-slate-900 bg-white">हिन्दी (HI)</option>
+            <option value="mr" class="text-slate-900 bg-white">मराठी (MR)</option>
+            <option value="ta" class="text-slate-900 bg-white">தமிழ் (TA)</option>
+            <option value="te" class="text-slate-900 bg-white">తెలుగు (TE)</option>
+            <option value="kn" class="text-slate-900 bg-white">ಕನ್ನಡ (KN)</option>
+            <option value="ml" class="text-slate-900 bg-white">മലയാളം (ML)</option>
+            <option value="bn" class="text-slate-900 bg-white">বাংলা (BN)</option>
+            <option value="gu" class="text-slate-900 bg-white">ગુજરાતી (GU)</option>
+            <option value="pa" class="text-slate-900 bg-white">ਪੰਜਾਬੀ (PA)</option>
+          </select>
+        </div>
+
+        <div id="auth-header-container" class="flex items-center space-x-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Role Navigation Tabs (Authenticated & Role Filtered) -->
+  <nav class="bg-white border-b border-slate-200 shadow-2xs sticky top-[68px] z-30">
+    <div class="max-w-7xl mx-auto px-6 flex space-x-8 overflow-x-auto text-sm font-semibold" id="main-nav-tabs">
+      <button onclick="switchPortal('fpo')" id="nav-fpo" class="py-3.5 border-b-2 border-emerald-600 text-emerald-800 font-bold flex items-center gap-2">
+        <span>🏢</span> <span data-i18n="nav_fpo">FPO Management Portal</span>
+      </button>
+      <button onclick="switchPortal('buyer')" id="nav-buyer" class="py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2">
+        <span>🛒</span> <span data-i18n="nav_buyer">Buyer Procurement Portal</span>
+      </button>
+      <button onclick="switchPortal('admin')" id="nav-admin" class="py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2">
+        <span>⚙️</span> <span data-i18n="nav_admin">System Admin Console</span>
+      </button>
+      <button onclick="switchPortal('trace')" id="nav-trace" class="py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2">
+        <span>📱</span> <span data-i18n="nav_trace">Public QR Traceability</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Notification Banner -->
+  <div id="toast" class="max-w-7xl mx-auto px-6 mt-4 hidden">
+    <div id="toast-content" class="p-4 rounded-xl text-sm flex items-center justify-between border shadow-sm"></div>
+  </div>
+
+  <!-- Role Restriction / Access Denied Notice -->
+  <div id="access-denied-banner" class="max-w-7xl mx-auto px-6 mt-4 hidden">
+    <div class="p-4 rounded-xl text-sm flex items-center justify-between border bg-amber-50 text-amber-900 border-amber-200 shadow-xs">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🔒</span>
+        <span id="access-denied-message">Role Access Restricted: Please sign in with an authorized account for this module.</span>
+      </div>
+      <button onclick="openAuthModal()" class="px-3 py-1 bg-amber-700 text-white rounded-lg text-xs font-bold">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Main Viewport -->
+  <main class="max-w-7xl mx-auto px-6 py-6 flex-1 w-full space-y-6">
+
+    <!-- ==================== 1. FPO PORTAL ==================== -->
+    <section id="portal-fpo" class="space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200" id="fpo-code-badge">FPO-MH-PUN-001</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800" data-i18n="fpo_active_badge">Active Producer Organization</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1" id="fpo-name-display">Sahyadri Farmers Producer Company</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Baramati, District Pune, Maharashtra • Agricultural Processing & Aggregation Hub</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="loadFpoData()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-semibold transition shadow-xs">
+            ↻ <span data-i18n="refresh_data">Refresh FPO Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FPO Dashboard Metrics -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+          <span class="text-xs font-bold text-slate-400 uppercase" data-i18n="metric_farmers">Registered Farmers</span>
+          <p id="metric-farmers-count" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <span class="text-3xs text-emerald-700 font-semibold" data-i18n="metric_farmers_sub">Active Members</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+          <span class="text-xs font-bold text-amber-600 uppercase" data-i18n="metric_queue">Verification Queue</span>
+          <p id="metric-pending-harvests" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+          <span class="text-3xs text-slate-400" data-i18n="metric_queue_sub">Field Inspections</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+          <span class="text-xs font-bold text-emerald-700 uppercase" data-i18n="metric_batches">Batches Created</span>
+          <p id="metric-batches-count" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+          <span class="text-3xs text-emerald-700 font-semibold" data-i18n="metric_batches_sub">QR Anchored Stock</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+          <span class="text-xs font-bold text-blue-700 uppercase" data-i18n="metric_orders">Purchase Orders</span>
+          <p id="metric-orders-count" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+          <span class="text-3xs text-slate-400" data-i18n="metric_orders_sub">Institutional Contracts</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs col-span-2 sm:col-span-1">
+          <span class="text-xs font-bold text-slate-500 uppercase" data-i18n="metric_reconciled">Reconciled Payments</span>
+          <p id="metric-payments-reconciled" class="text-2xl font-extrabold text-slate-900 mt-1">₹ 0</p>
+          <span class="text-3xs text-emerald-700 font-semibold" data-i18n="metric_reconciled_sub">Bank Settled</span>
+        </div>
+      </div>
+
+      <!-- FPO Sub Navigation -->
+      <div class="flex space-x-2 border-b border-slate-200 overflow-x-auto">
+        <button onclick="switchFpoSubTab('harvests')" id="fpo-sub-harvests" class="px-4 py-2.5 text-xs font-bold border-b-2 border-emerald-600 text-emerald-800 whitespace-nowrap">
+          <span data-i18n="tab_harvest_queue">Harvest Verification Queue</span>
+        </button>
+        <button onclick="switchFpoSubTab('batch-builder')" id="fpo-sub-batch-builder" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">
+          <span data-i18n="tab_batch_aggregator">Batch Aggregator & QR Minting</span>
+        </button>
+        <button onclick="switchFpoSubTab('orders')" id="fpo-sub-orders" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">
+          <span data-i18n="tab_orders_dispatch">Orders & Consignment Dispatch</span>
+        </button>
+        <button onclick="switchFpoSubTab('payments')" id="fpo-sub-payments" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">
+          <span data-i18n="tab_payments_disburse">Payments & Bank Reconciliation</span>
+        </button>
+        <button onclick="switchFpoSubTab('directory')" id="fpo-sub-directory" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">
+          <span data-i18n="tab_farmer_directory">Farmer Members Directory</span>
+        </button>
+      </div>
+
+      <!-- FPO Subtab 1: Harvest Verification -->
+      <div id="fpo-content-harvests" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm" data-i18n="fpo_queue_title">Harvest Submissions Requiring FPO Verification</h3>
+            <p class="text-xs text-slate-500" data-i18n="fpo_queue_desc">Review GPS coordinates, photos, assign moisture/grades, and verify authenticity</p>
+          </div>
+          <span class="text-xs bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full" id="fpo-pending-badge">0 Pending</span>
+        </div>
+        <div id="fpo-harvests-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- FPO Subtab 2: Batch Aggregator -->
+      <div id="fpo-content-batch-builder" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-6 hidden">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base" data-i18n="fpo_batch_title">Consolidate Verified Harvests into Traceable Batch</h3>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="fpo_batch_desc">Aggregates verified grain, mints a SHA-256 cryptographic proof hash, and generates a public QR token. Double allocation is strictly prohibited.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_crop">Crop Name</label>
+            <input type="text" id="builder-crop" value="Soybean" class="w-full text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-emerald-600">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_variety">Variety Specification</label>
+            <input type="text" id="builder-variety" value="JS-335 Certified Stock" class="w-full text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-emerald-600">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="field_quality">Quality Certification Grade</label>
+            <select id="builder-grade" class="w-full text-sm border border-slate-300 rounded-xl p-2.5 bg-white outline-none focus:border-emerald-600">
+              <option value="Grade A Premium">Grade A Premium (Moisture &lt; 11%)</option>
+              <option value="Grade A Standard">Grade A Standard (Moisture 11-12%)</option>
+              <option value="Grade B">Grade B (Processing Grade)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="select_harvests_pool">Select Verified Harvests to Allocate</h4>
+          <div id="builder-harvests-pool" class="space-y-2.5 max-h-72 overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4 border-t border-slate-100">
+          <div>
+            <span class="text-xs text-slate-500 block" data-i18n="total_allocated_label">Total Batch Quantity Allocated</span>
+            <span class="text-xl font-extrabold text-emerald-800"><span id="builder-total-allocated">0</span> Quintals</span>
+          </div>
+          <button onclick="submitCreateBatch()" class="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl shadow-xs transition">
+            <span data-i18n="btn_mint_batch">Generate Certified Batch & Mint QR Token →</span>
+          </button>
+        </div>
+
+        <!-- Active Batches & QR Codes -->
+        <div class="pt-6 border-t border-slate-200 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Batches &amp; QR Codes</h4>
+          <div id="fpo-batches-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- FPO Subtab 3: Orders & Logistics -->
+      <div id="fpo-content-orders" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden hidden">
+        <div class="p-5 bg-slate-50 border-b border-slate-200">
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="orders_logistics_title">Buyer Purchase Orders & Logistics Management</h3>
+          <p class="text-xs text-slate-500" data-i18n="orders_logistics_desc">Update dispatch carrier, vehicle registration number, and waybill numbers</p>
+        </div>
+        <div id="fpo-orders-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- FPO Subtab 4: Payments & Disbursements -->
+      <div id="fpo-content-payments" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-6 hidden">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base" data-i18n="payments_recon_title">Payment Reconciliation & Farmer Disbursements</h3>
+          <p class="text-xs text-slate-500" data-i18n="payments_recon_desc">Reconcile buyer payments against bank statements (UTR ref), and verify proportionate payouts to contributing farmers.</p>
+        </div>
+        <div id="fpo-payments-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- FPO Subtab 5: Directory -->
+      <div id="fpo-content-directory" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden hidden">
+        <div class="p-5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="directory_title">FPO Registered Farmer Member Roster</h3>
+          <span class="text-xs text-slate-500" id="fpo-member-count">0 members</span>
+        </div>
+        <div id="fpo-directory-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BUYER PORTAL ==================== -->
+    <section id="portal-buyer" class="space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-blue-800 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200" data-i18n="buyer_portal_badge">Institutional Buyer Portal</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1" id="buyer-company-display">AgroCorp Processing Ltd</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Procurement Lead: Vikram Mehta • Hadapsar Processing Facility, Pune</p>
+        </div>
+        <button onclick="loadBuyerData()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-semibold transition shadow-xs">
+          ↻ <span data-i18n="refresh_batches">Refresh Available Batches</span>
+        </button>
+      </div>
+
+      <!-- Available Batches Marketplace -->
+      <div class="space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-slate-900 text-base" data-i18n="marketplace_title">Certified Farm-Origin Batches Available for Contract</h3>
+          <span class="text-xs text-slate-500" data-i18n="marketplace_sub">Direct FPO Sourced • Fully Traceable</span>
+        </div>
+        <div id="buyer-batches-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Buyer Orders & Deliveries -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden mt-8">
+        <div class="p-5 bg-slate-50 border-b border-slate-200">
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="my_orders_title">My Active Purchase Contracts & Inbound Consignments</h3>
+          <p class="text-xs text-slate-500" data-i18n="my_orders_desc">Track vehicle logistics, inspect grain on delivery, and confirm lab acceptance</p>
+        </div>
+        <div id="buyer-orders-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SYSTEM ADMIN CONSOLE ==================== -->
+    <section id="portal-admin" class="space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-purple-800 bg-purple-50 px-2.5 py-0.5 rounded border border-purple-200" data-i18n="admin_governance_badge">System Governance</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="admin_title">Kisan Passport Platform Administration</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="admin_subtitle">Institutional Registry, User Role Access Controls, and Audit Trail Verification</p>
+        </div>
+        <button onclick="loadAdminData()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-semibold transition shadow-xs">
+          ↻ <span data-i18n="refresh_metrics">Refresh System Metrics</span>
+        </button>
+      </div>
+
+      <!-- Platform KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis-container">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Admin Management Tabs -->
+      <div class="flex space-x-2 border-b border-slate-200">
+        <button onclick="switchAdminTab('users')" id="admin-tab-users" class="px-4 py-2.5 text-xs font-bold border-b-2 border-slate-900 text-slate-900">
+          <span data-i18n="admin_tab_users">User Directory & Roles</span>
+        </button>
+        <button onclick="switchAdminTab('fpos')" id="admin-tab-fpos" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500">
+          <span data-i18n="admin_tab_fpos">FPO Organization Registry</span>
+        </button>
+        <button onclick="switchAdminTab('audit')" id="admin-tab-audit" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500">
+          <span data-i18n="admin_tab_audit">Immutable Audit Logs</span>
+        </button>
+      </div>
+
+      <div id="admin-content-users" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-600" data-i18n="admin_users_title">Platform Users Registry</h3>
+        </div>
+        <div id="admin-users-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="admin-content-fpos" class="bg-white rounded-2xl border border-slate-200 shadow-2xs p-6 space-y-4 hidden">
+        <div class="flex justify-between items-center">
+          <h3 class="font-bold text-slate-900 text-sm" data-i18n="admin_fpos_title">Onboarded Producer Organizations (FPOs)</h3>
+        </div>
+        <div id="admin-fpos-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div id="admin-content-audit" class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden hidden">
+        <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-slate-600" data-i18n="admin_audit_title">System Transaction & Mutation Audit Trail</h3>
+        </div>
+        <div id="admin-audit-list" class="divide-y divide-slate-100">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PUBLIC QR TRACEABILITY ==================== -->
+    <section id="portal-trace" class="space-y-6 hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-200" data-i18n="trace_badge">Public Origin Certificate</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1" data-i18n="trace_title">Farm-to-Fork Batch Traceability</h2>
+          <p class="text-xs text-slate-500 mt-0.5" data-i18n="trace_subtitle">Consumer-facing certificate verified via batch cryptographic hash and FPO quality grading</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input type="text" id="trace-token-search" value="soya-baramati-2026-demo" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold w-full sm:w-60 outline-none focus:border-amber-600">
+          <button onclick="loadTraceDetails(document.getElementById('trace-token-search').value)" class="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs font-bold transition whitespace-nowrap">
+            <span data-i18n="btn_verify_token">Verify Token ↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Trace Result View -->
+      <div id="trace-output-container" class="space-y-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== AUTH / LOGIN MODAL ==================== -->
+  <div id="modal-auth" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900" id="auth-modal-title">Sign In to Kisan Passport</h3>
+          <p class="text-xs text-slate-500" id="auth-modal-subtitle">Enter your mobile number and password</p>
+        </div>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Quick 1-Click Role Login Selector for Evaluators & Demos -->
+      <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+        <span class="text-3xs font-bold uppercase tracking-wider text-slate-500 block">⚡ Quick 1-Click Role Login (Real Accounts)</span>
+        <div class="grid grid-cols-2 gap-1.5 text-2xs font-bold">
+          <button onclick="fillAndLogin('9876543200', 'Password@123', 'FPO')" class="p-1.5 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200 transition text-left">
+            🏢 FPO: Rajesh K.
+          </button>
+          <button onclick="fillAndLogin('9876543220', 'Password@123', 'BUYER')" class="p-1.5 rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 transition text-left">
+            🛒 Buyer: Vikram M.
+          </button>
+          <button onclick="fillAndLogin('9876543000', 'Password@123', 'ADMIN')" class="p-1.5 rounded-lg bg-purple-100 text-purple-800 hover:bg-purple-200 transition text-left">
+            ⚙️ Admin: System
+          </button>
+          <button onclick="fillAndLogin('9876543210', 'Password@123', 'FARMER')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 transition text-left">
+            🌾 Farmer: Ramesh P.
+          </button>
+        </div>
+      </div>
+
+      <!-- Switch between Login and Register -->
+      <div class="flex border-b border-slate-100 text-xs font-bold">
+        <button onclick="setAuthMode('login')" id="auth-tab-login" class="pb-2 border-b-2 border-emerald-600 text-emerald-800 flex-1 text-center">
+          Login
+        </button>
+        <button onclick="setAuthMode('register')" id="auth-tab-register" class="pb-2 border-b-2 border-transparent text-slate-400 flex-1 text-center">
+          New Registration
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
+          <input type="text" id="login-phone" placeholder="e.g. 9876543200" class="w-full text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-emerald-600">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" class="w-full text-sm border border-slate-300 rounded-xl p-2.5 outline-none focus:border-emerald-600">
+        </div>
+        <button onclick="submitLogin()" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition shadow-xs">
+          Sign In →
+        </button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="form-register" class="space-y-3 hidden">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Registering As</label>
+          <select id="reg-role" onchange="toggleRegFields()" class="w-full text-xs border border-slate-300 rounded-xl p-2 bg-white font-semibold">
+            <option value="FARMER">Farmer / शेतकरी</option>
+            <option value="FPO">FPO Producer Organization</option>
+            <option value="BUYER">Institutional Buyer / Agro Processor</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" id="reg-name-label">Full Name</label>
+          <input type="text" id="reg-name" placeholder="Full Name or Org Name" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
+            <input type="text" id="reg-phone" placeholder="10-digit number" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input type="password" id="reg-pass" placeholder="••••••••" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+          </div>
+        </div>
+
+        <!-- Farmer specific fields -->
+        <div id="reg-farmer-fields" class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Village</label>
+            <input type="text" id="reg-village" placeholder="e.g. Baramati" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">District</label>
+            <input type="text" id="reg-district" placeholder="e.g. Pune" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+          </div>
+        </div>
+
+        <!-- FPO specific fields -->
+        <div id="reg-fpo-fields" class="space-y-2 hidden">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">FPO Code</label>
+            <input type="text" id="reg-fpo-code" placeholder="e.g. FPO-MH-PUN-002" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none font-mono">
+          </div>
+        </div>
+
+        <!-- Buyer specific fields -->
+        <div id="reg-buyer-fields" class="space-y-2 hidden">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Plant Address</label>
+            <input type="text" id="reg-buyer-address" placeholder="e.g. Hadapsar Processing Hub" class="w-full text-xs border border-slate-300 rounded-xl p-2 outline-none">
+          </div>
+        </div>
+
+        <button onclick="submitRegister()" class="w-full py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs rounded-xl transition shadow-xs mt-2">
+          Create Account & Sign In →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AI ASSISTANT WIDGET ==================== -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <!-- Toggle Button -->
+    <button onclick="toggleAiDrawer()" id="ai-toggle-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 font-bold text-xs transition transform hover:scale-105 border-2 border-emerald-400">
+      <span class="text-xl">🤖</span>
+      <span class="hidden sm:inline" id="ai-btn-text">Kisan AI Assistant</span>
+    </button>
+
+    <!-- AI Chat Window -->
+    <div id="ai-drawer" class="hidden absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col h-[520px]">
+      <!-- Header -->
+      <div class="bg-emerald-900 text-white p-4 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-emerald-700 flex items-center justify-center text-sm font-bold">🤖</div>
+          <div>
+            <h4 class="font-bold text-sm">Kisan AI Assistant</h4>
+            <p class="text-3xs text-emerald-300">App Helper & Conversational Entry</p>
+          </div>
+        </div>
+        <button onclick="toggleAiDrawer()" class="text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="p-2.5 bg-slate-50 border-b border-slate-100 flex gap-1.5 overflow-x-auto text-3xs font-semibold whitespace-nowrap">
+        <button onclick="sendQuickAiQuery('What is Kisan Passport?')" class="px-2.5 py-1 bg-white border border-slate-200 rounded-full hover:bg-emerald-50 hover:text-emerald-800">What is KP?</button>
+        <button onclick="sendQuickAiQuery('How does FPO verification work?')" class="px-2.5 py-1 bg-white border border-slate-200 rounded-full hover:bg-emerald-50 hover:text-emerald-800">FPO Verification</button>
+        <button onclick="sendQuickAiQuery('What is a batch?')" class="px-2.5 py-1 bg-white border border-slate-200 rounded-full hover:bg-emerald-50 hover:text-emerald-800">Batch & QR</button>
+        <button onclick="sendQuickAiQuery('I harvested 40 quintals of Soybean JS-335 today')" class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full hover:bg-emerald-200 font-bold">Record 40 Qtl</button>
+      </div>
+
+      <!-- Chat History Stream -->
+      <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+        <div class="flex gap-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-2xs shrink-0">AI</div>
+          <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-xs text-slate-800 space-y-1">
+            <p>Namaste! I am your <strong>Kisan Passport Assistant</strong>. How can I assist you today?</p>
+            <p class="text-slate-500 text-3xs">You can ask questions about the app, or describe your harvest to prepare an entry conversationally.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="p-3 bg-white border-t border-slate-100 flex gap-2 items-center">
+        <input type="text" id="ai-input-message" placeholder="Ask a question or enter harvest info..." class="flex-1 text-xs border border-slate-300 rounded-xl px-3 py-2 outline-none focus:border-emerald-600" onkeydown="if(event.key==='Enter') submitAiMessage()">
+        <button onclick="submitAiMessage()" class="px-3 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition">
+          ➤
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+    <span data-i18n="footer_text">Kisan Passport Platform • Offline-First Agricultural Transaction & Provenance Network</span>
+  </footer>
+
+  <!-- ==================== FRONTEND CLIENT SCRIPT ==================== -->
+  <script>
+    const API = '/api/v1';
+    let currentUser = null;
+    let currentToken = localStorage.getItem('kp_token') || null;
+    let currentLang = localStorage.getItem('kp_lang') || 'en';
+
+    // Multilingual Translations Dictionary
+    const I18N = {
+      en: {
+        brand_title: "किसान पासपोर्ट — Kisan Passport",
+        brand_sub: "Agricultural Transaction, Identity & Traceability Platform",
+        nav_fpo: "FPO Management Portal",
+        nav_buyer: "Buyer Procurement Portal",
+        nav_admin: "System Admin Console",
+        nav_trace: "Public QR Traceability",
+        fpo_active_badge: "Active Producer Organization",
+        refresh_data: "Refresh FPO Data",
+        metric_farmers: "Registered Farmers",
+        metric_farmers_sub: "Active Members",
+        metric_queue: "Verification Queue",
+        metric_queue_sub: "Field Inspections",
+        metric_batches: "Batches Created",
+        metric_batches_sub: "QR Anchored Stock",
+        metric_orders: "Purchase Orders",
+        metric_orders_sub: "Institutional Contracts",
+        metric_reconciled: "Reconciled Payments",
+        metric_reconciled_sub: "Bank Settled",
+        tab_harvest_queue: "Harvest Verification Queue",
+        tab_batch_aggregator: "Batch Aggregator & QR Minting",
+        tab_orders_dispatch: "Orders & Consignment Dispatch",
+        tab_payments_disburse: "Payments & Bank Reconciliation",
+        tab_farmer_directory: "Farmer Members Directory",
+        fpo_queue_title: "Harvest Submissions Requiring FPO Verification",
+        fpo_queue_desc: "Review GPS coordinates, photos, assign moisture/grades, and verify authenticity",
+        fpo_batch_title: "Consolidate Verified Harvests into Traceable Batch",
+        fpo_batch_desc: "Aggregates verified grain, mints a SHA-256 cryptographic proof hash, and generates a public QR token. Double allocation is strictly prohibited.",
+        field_crop: "Crop Name",
+        field_variety: "Variety Specification",
+        field_quality: "Quality Certification Grade",
+        select_harvests_pool: "Select Verified Harvests to Allocate",
+        total_allocated_label: "Total Batch Quantity Allocated",
+        btn_mint_batch: "Generate Certified Batch & Mint QR Token →",
+        orders_logistics_title: "Buyer Purchase Orders & Logistics Management",
+        orders_logistics_desc: "Update dispatch carrier, vehicle registration number, and waybill numbers",
+        payments_recon_title: "Payment Reconciliation & Farmer Disbursements",
+        payments_recon_desc: "Reconcile buyer payments against bank statements (UTR ref), and verify proportionate payouts to contributing farmers.",
+        directory_title: "FPO Registered Farmer Member Roster",
+        buyer_portal_badge: "Institutional Buyer Portal",
+        refresh_batches: "Refresh Available Batches",
+        marketplace_title: "Certified Farm-Origin Batches Available for Contract",
+        marketplace_sub: "Direct FPO Sourced • Fully Traceable",
+        my_orders_title: "My Active Purchase Contracts & Inbound Consignments",
+        my_orders_desc: "Track vehicle logistics, inspect grain on delivery, and confirm lab acceptance",
+        admin_governance_badge: "System Governance",
+        admin_title: "Kisan Passport Platform Administration",
+        admin_subtitle: "Institutional Registry, User Role Access Controls, and Audit Trail Verification",
+        refresh_metrics: "Refresh System Metrics",
+        admin_tab_users: "User Directory & Roles",
+        admin_tab_fpos: "FPO Organization Registry",
+        admin_tab_audit: "Immutable Audit Logs",
+        admin_users_title: "Platform Users Registry",
+        admin_fpos_title: "Onboarded Producer Organizations (FPOs)",
+        admin_audit_title: "System Transaction & Mutation Audit Trail",
+        trace_badge: "Public Origin Certificate",
+        trace_title: "Farm-to-Fork Batch Traceability",
+        trace_subtitle: "Consumer-facing certificate verified via batch cryptographic hash and FPO quality grading",
+        btn_verify_token: "Verify Token ↗",
+        footer_text: "Kisan Passport Platform • Offline-First Agricultural Transaction & Provenance Network"
+      },
+      hi: {
+        brand_title: "किसान पासपोर्ट — डिजिटल कृषि पहचान व ट्रेसेबिलिटी",
+        brand_sub: "कृषि लेनदेन, डिजिटल पहचान और प्रमाणिकता मंच",
+        nav_fpo: "एफपीओ प्रबंधन पोर्टल",
+        nav_buyer: "खरीदार अधिप्राप्ति पोर्टल",
+        nav_admin: "सिस्टम एडमिन कंसोल",
+        nav_trace: "सार्वजनिक क्यूआर ट्रेसिबिलिटी",
+        fpo_active_badge: "सक्रिय किसान उत्पादक संगठन",
+        refresh_data: "डेटा रीफ्रेश करें",
+        metric_farmers: "पंजीकृत किसान",
+        metric_farmers_sub: "सक्रिय सदस्य",
+        metric_queue: "सत्यापन कतार",
+        metric_queue_sub: "फील्ड निरीक्षण",
+        metric_batches: "निर्मित बैच",
+        metric_batches_sub: "क्यूआर प्रमाणित स्टॉक",
+        metric_orders: "खरीद आदेश (PO)",
+        metric_orders_sub: "संस्थागत अनुबंध",
+        metric_reconciled: "समायोजित भुगतान",
+        metric_reconciled_sub: "बैंक सत्यापित",
+        tab_harvest_queue: "उपज सत्यापन कतार",
+        tab_batch_aggregator: "बैच निर्माण और क्यूआर",
+        tab_orders_dispatch: "आदेश और रसद प्रेषण",
+        tab_payments_disburse: "भुगतान व बैंक समाधान",
+        tab_farmer_directory: "किसान सदस्य निर्देशिका",
+        fpo_queue_title: "सत्यापन हेतु लंबित उपज विवरण",
+        fpo_queue_desc: "जीपीएस, गुणवत्ता, नमी की जांच करें और ग्रेड प्रमाणित करें",
+        fpo_batch_title: "सत्यापित उपज को मिलाकर बैच बनाएं",
+        fpo_batch_desc: "सत्यापित उपज एकत्रित कर SHA-256 हैश व क्यूआर टोकन बनाएं। दोहरा आवंटन प्रतिबंधित है।",
+        field_crop: "फसल का नाम",
+        field_variety: "वाण / किस्म",
+        field_quality: "गुणवत्ता प्रमाणन ग्रेड",
+        select_harvests_pool: "आवंटन हेतु सत्यापित उपज चुनें",
+        total_allocated_label: "कुल आवंटित बैच मात्रा",
+        btn_mint_batch: "प्रमाणित बैच और क्यूआर टोकन बनाएं →",
+        orders_logistics_title: "खरीदार आदेश और रसद प्रबंधन",
+        orders_logistics_desc: "परिवहनकर्ता, वाहन संख्या और बिल विवरण अद्यतन करें",
+        payments_recon_title: "भुगतान समाधान और किसान वितरण",
+        payments_recon_desc: "बैंक स्टेटमेंट (UTR) से भुगतान का मिलान करें और किसानों के भुगतान सत्यापित करें।",
+        directory_title: "एफपीओ पंजीकृत किसान सदस्य सूची",
+        buyer_portal_badge: "संस्थागत खरीदार पोर्टल",
+        refresh_batches: "उपलब्ध बैच रीफ्रेश करें",
+        marketplace_title: "अनुबंध हेतु उपलब्ध प्रमाणित बैच",
+        marketplace_sub: "सीधे एफपीओ से प्राप्त • पूर्णतः ट्रेस करने योग्य",
+        my_orders_title: "सक्रिय खरीद अनुबंध व आवक खेप",
+        my_orders_desc: "वाहन रसद ट्रैक करें और प्रयोगशाला परीक्षण उपरांत डिलीवरी स्वीकार करें",
+        admin_governance_badge: "सिस्टम शासन",
+        admin_title: "किसान पासपोर्ट प्लेटफॉर्म प्रशासन",
+        admin_subtitle: "संस्थागत रजिस्ट्री, उपयोगकर्ता नियंत्रण और ऑडिट सत्यापन",
+        refresh_metrics: "सिस्टम मेट्रिक्स रीफ्रेश करें",
+        admin_tab_users: "उपयोगकर्ता निर्देशिका व भूमिकाएं",
+        admin_tab_fpos: "एफपीओ संगठन रजिस्ट्री",
+        admin_tab_audit: "अपरिवर्तनीय ऑडिट लॉग्स",
+        admin_users_title: "प्लेटफॉर्म उपयोगकर्ता रजिस्ट्री",
+        admin_fpos_title: "पंजीकृत किसान उत्पादक संगठन (FPOs)",
+        admin_audit_title: "सिस्टम लेनदेन व बदलाव ऑडिट ट्रेल",
+        trace_badge: "सार्वजनिक मूल प्रमाण पत्र",
+        trace_title: "खेत से थाली तक बैच ट्रेसेबिलिटी",
+        trace_subtitle: "क्रिप्टोग्राफिक हैश और एफपीओ ग्रेड द्वारा सत्यापित उपभोक्ता प्रमाण पत्र",
+        btn_verify_token: "टोकन सत्यापित करें ↗",
+        footer_text: "किसान पासपोर्ट प्लेटफॉर्म • ऑफलाइन-प्रथम कृषि लेनदेन व उत्पत्ति नेटवर्क"
+      },
+      mr: {
+        brand_title: "किसान पासपोर्ट — कृषी व्यवहार व ट्रेसेबिलिटी मंच",
+        brand_sub: "शेतकरी, FPO आणि खरेदीदार डिजिटल ओळख व व्यवहार प्लॅटफॉर्म",
+        nav_fpo: "FPO व्यवस्थापन पोर्टल",
+        nav_buyer: "खरेदीदार खरेदी पोर्टल",
+        nav_admin: "सिस्टम ॲडमिन कन्सोल",
+        nav_trace: "सार्वजनिक QR ट्रेसेबिलिटी",
+        fpo_active_badge: "सक्रिय शेतकरी उत्पादक कंपनी",
+        refresh_data: "माहिती रीफ्रेश करा",
+        metric_farmers: "नोंदणीकृत शेतकरी",
+        metric_farmers_sub: "सक्रिय सभासद",
+        metric_queue: "पडताळणी रांग",
+        metric_queue_sub: "शेत पाहणी",
+        metric_batches: "तयार केलेले बॅच",
+        metric_batches_sub: "QR प्रमाणित साठा",
+        metric_orders: "खरेदी ऑर्डर्स",
+        metric_orders_sub: "संस्थात्मक करार",
+        metric_reconciled: "जुळवणी झालेले पेमेंट",
+        metric_reconciled_sub: "बँक वर्ग",
+        tab_harvest_queue: "पीक पडताळणी रांग",
+        tab_batch_aggregator: "बॅच संकलन व QR निर्मिती",
+        tab_orders_dispatch: "ऑर्डर्स व वाहतूक डिस्पॅच",
+        tab_payments_disburse: "पेमेंट व बँक जुळवणी",
+        tab_farmer_directory: "शेतकरी सभासद यादी",
+        fpo_queue_title: "FPO पडताळणीसाठी प्रलंबित पीक नोंदी",
+        fpo_queue_desc: "GPS लोकेशन, ओलावा व दाण्यांचा दर्जा तपासून ग्रेड प्रमाणित करा",
+        fpo_batch_title: "प्रमाणित मालाचे एकत्रीकरण करून बॅच बनवा",
+        fpo_batch_desc: "प्रमाणित शेतमालाचे संकलन करून SHA-256 हॅश व QR टोकन तयार करा. दुहेरी विक्री पूर्णपणे प्रतिबंधित.",
+        field_crop: "पिकाचे नाव",
+        field_variety: "वाण / व्हरायटी",
+        field_quality: "गुणवत्ता प्रमाणन ग्रेड",
+        select_harvests_pool: "वाटपासाठी प्रमाणित पीक निवडा",
+        total_allocated_label: "एकूण वाटप केलेले बॅच प्रमाण",
+        btn_mint_batch: "प्रमाणित बॅच व QR टोकन तयार करा →",
+        orders_logistics_title: "खरेदीदार ऑर्डर्स व वाहतूक व्यवस्थापन",
+        orders_logistics_desc: "ट्रान्सपोर्टर, वाहन क्रमांक व बिल्टी नंबर अद्यतनित करा",
+        payments_recon_title: "पेमेंट जुळवणी व शेतकरी वाटप",
+        payments_recon_desc: "बँक स्टेटमेंट (UTR) शी पेमेंट जुळवा आणि शेतकऱ्यांच्या वाट्याची रक्कम सत्यापित करा.",
+        directory_title: "FPO नोंदणीकृत शेतकरी सभासद यादी",
+        buyer_portal_badge: "संस्थात्मक खरेदीदार पोर्टल",
+        refresh_batches: "उपलब्ध बॅचेस रीफ्रेश करा",
+        marketplace_title: "खरेदीसाठी उपलब्ध प्रमाणित शेतमाल बॅचेस",
+        marketplace_sub: "थेट FPO कडून • संपूर्ण ट्रेसेबल",
+        my_orders_title: "माझे खरेदी करार व आवक माल",
+        my_orders_desc: "वाहतूक ट्रॅक करा आणि लॅब तपासणी करून मालाची डिलिव्हरी स्वीकारा",
+        admin_governance_badge: "सिस्टम प्रशासन",
+        admin_title: "किसान पासपोर्ट प्लॅटफॉर्म प्रशासन",
+        admin_subtitle: "संस्थात्मक नोंदवही, वापरकर्ता अधिकार व ऑडिट ट्रेल तपासणी",
+        refresh_metrics: "सिस्टम मेट्रिक्स रीफ्रेश करा",
+        admin_tab_users: "वापरकर्ते यादी व भूमिका",
+        admin_tab_fpos: "FPO संस्था नोंदवही",
+        admin_tab_audit: "अपरिवर्तनीय ऑडिट नोंदी",
+        admin_users_title: "प्लॅटफॉर्म वापरकर्ते यादी",
+        admin_fpos_title: "नोंदणीकृत शेतकरी उत्पादक कंपन्या (FPOs)",
+        admin_audit_title: "सिस्टम व्यवहार व बदल ऑडिट नोंदी",
+        trace_badge: "सार्वजनिक मूळ प्रमाणपत्र",
+        trace_title: "शेतापासून ग्राहकापर्यंत बॅच ट्रेसेबिलिटी",
+        trace_subtitle: "क्रिप्टोग्राफिक हॅश व FPO ग्रेडद्वारे प्रमाणित ग्राहक प्रमाणपत्र",
+        btn_verify_token: "टोकन तपासा ↗",
+        footer_text: "किसान पासपोर्ट प्लॅटफॉर्म • ऑफलाइन-प्रथम कृषी व्यवहार व ट्रेसेबिलिटी नेटवर्क"
+      },
+      ta: {
+        brand_title: "கிசான் பாஸ்போர்ட் — Kisan Passport",
+        brand_sub: "வேளாண் பரிவர்த்தனை, அடையாளம் & தடமறிதல் தளம்",
+        nav_fpo: "FPO மேலாண்மை தளம்",
+        nav_buyer: "கொள்முதல் தளம்",
+        nav_admin: "நிர்வாக கன்சோல்",
+        nav_trace: "பொது QR தடமறிதல்",
+        fpo_active_badge: "செயலில் உள்ள உழவர் உற்பத்தியாளர் அமைப்பு",
+        refresh_data: "தரவைப் புதுப்பி",
+        metric_farmers: "பதிவு செய்த விவசாயிகள்",
+        metric_farmers_sub: "செயலில் உள்ள உறுப்பினர்கள்",
+        metric_queue: "சரிபார்ப்பு வரிசை",
+        metric_queue_sub: "கள ஆய்வுகள்",
+        metric_batches: "உருவாக்கப்பட்ட தொகுப்புகள்",
+        metric_batches_sub: "QR இணைந்த இருப்பு",
+        metric_orders: "கொள்முதல் ஆணைகள்",
+        metric_orders_sub: "நிறுவன ஒப்பந்தங்கள்",
+        metric_reconciled: "சரிபார்க்கப்பட்ட கட்டணங்கள்",
+        metric_reconciled_sub: "வங்கி தீர்வு",
+        tab_harvest_queue: "அறுவடை சரிபார்ப்பு வரிசை",
+        tab_batch_aggregator: "தொகுப்பு உருவாக்கம் & QR",
+        tab_orders_dispatch: "ஆணைகள் & அனுப்புதல்",
+        tab_payments_disburse: "கட்டணங்கள் & வங்கி சமரசம்",
+        tab_farmer_directory: "விவசாயி உறுப்பினர் பட்டியல்",
+        fpo_queue_title: "FPO சரிபார்ப்பு தேவைப்படும் அறுவடை பதிவுகள்",
+        fpo_queue_desc: "GPS, தரம், ஈரப்பதம் ஆகியவற்றை ஆய்வு செய்து சான்றளிக்கவும்",
+        fpo_batch_title: "சரிபார்க்கப்பட்ட அறுவடைகளை தொகுப்பாக ஒருங்கிணைக்கவும்",
+        fpo_batch_desc: "SHA-256 சான்று ஹாஷ் மற்றும் பொது QR டோக்கனை உருவாக்குகிறது.",
+        field_crop: "பயிர் பெயர்",
+        field_variety: "ரகம்",
+        field_quality: "தர சான்றிதழ் கிரேடு",
+        select_harvests_pool: "சரிபார்க்கப்பட்ட அறுவடைகளைத் தேர்ந்தெடுக்கவும்",
+        total_allocated_label: "ஒதுக்கப்பட்ட மொத்த தொகுப்பு அளவு",
+        btn_mint_batch: "சான்றளிக்கப்பட்ட தொகுப்பு & QR உருவாக்கு →",
+        orders_logistics_title: "கொள்முதல் ஆணைகள் & போக்குவரத்து",
+        orders_logistics_desc: "வாகன எண் மற்றும் வேபில் விவரங்களைப் புதுப்பிக்கவும்",
+        payments_recon_title: "கட்டண சமரசம் & விவசாயி பட்டுவாடா",
+        payments_recon_desc: "வங்கி UTR உடன் கட்டணங்களை சரிபார்க்கவும்.",
+        directory_title: "FPO பதிவு செய்த விவசாயி உறுப்பினர்கள்",
+        buyer_portal_badge: "நிறுவன கொள்முதல் தளம்",
+        refresh_batches: "கிடைக்கும் தொகுப்புகளைப் புதுப்பி",
+        marketplace_title: "ஒப்பந்தத்திற்குக் கிடைக்கும் சான்றளிக்கப்பட்ட தொகுப்புகள்",
+        marketplace_sub: "நேரடி FPO • முழுமையாக தடமறியக்கூடியது",
+        my_orders_title: "எனது கொள்முதல் ஒப்பந்தங்கள் & சரக்குகள்",
+        my_orders_desc: "போக்குவரத்தை கண்காணித்து சோதனையுடன் டெலிவரியை உறுதிப்படுத்தவும்",
+        admin_governance_badge: "கணினி நிர்வாகம்",
+        admin_title: "கிசான் பாஸ்போர்ட் தளம் நிர்வாகம்",
+        admin_subtitle: "பயனர் அணுகல் கட்டுப்பாடு & தணிக்கை பதிவுகள்",
+        refresh_metrics: "கணினி அளவீடுகளைப் புதுப்பி",
+        admin_tab_users: "பயனர் பட்டியல்",
+        admin_tab_fpos: "FPO பதிவகம்",
+        admin_tab_audit: "மாறாத தணிக்கை பதிவுகள்",
+        admin_users_title: "தளம் பயனர்கள் பட்டியல்",
+        admin_fpos_title: "இணைக்கப்பட்ட உழவர் அமைப்புகள் (FPOs)",
+        admin_audit_title: "கணினி பரிவர்த்தனை தணிக்கை",
+        trace_badge: "பொது மூலச் சான்றிதழ்",
+        trace_title: "பண்ணையிலிருந்து உணவு வரை தொகுப்பு தடமறிதல்",
+        trace_subtitle: "கிரிப்டோகிராஃபிக் ஹாஷ் மற்றும் FPO தரச் சான்றால் சரிபார்க்கப்பட்டது",
+        btn_verify_token: "டோக்கனைச் சரிபார் ↗",
+        footer_text: "கிசான் பாஸ்போர்ட் தளம் • ஆஃப்லைன்-முதல் வேளாண் பரிவர்த்தனை & தடமறிதல் வலைப்பின்னல்"
+      },
+      te: {
+        brand_title: "కిసాన్ పాస్‌పోర్ట్ — Kisan Passport",
+        brand_sub: "వ్యవసాయ లావాదేవీ, గుర్తింపు & ట్రేసబిలిటీ వేదిక",
+        nav_fpo: "FPO నిర్వహణ పోర్టల్",
+        nav_buyer: "కొనుగోలుదారు పోర్టల్",
+        nav_admin: "సిస్టమ్ అడ్మిన్ కన్సోల్",
+        nav_trace: "పబ్లిక్ QR ట్రేసబిలిటీ",
+        fpo_active_badge: "క్రియాశీల రైతు ఉత్పత్తి సంస్థ",
+        refresh_data: "డేటా రిఫ్రెష్ చేయండి",
+        metric_farmers: "నమోదైన రైతులు",
+        metric_farmers_sub: "క్రియాశీల సభ్యులు",
+        metric_queue: "ధృవీకరణ వరుస",
+        metric_queue_sub: "క్షేత్ర తనిఖీలు",
+        metric_batches: "రూపొందించిన బ్యాచ్‌లు",
+        metric_batches_sub: "QR అనుసంధాన నిల్వ",
+        metric_orders: "కొనుగోలు ఆర్డర్లు",
+        metric_orders_sub: "సంస్థాగత ఒప్పందాలు",
+        metric_reconciled: "సరిపోల్చిన చెల్లింపులు",
+        metric_reconciled_sub: "బ్యాంక్ పరిష్కారం",
+        tab_harvest_queue: "పంట ధృవీకరణ వరుస",
+        tab_batch_aggregator: "బ్యాచ్ & QR రూపకల్పన",
+        tab_orders_dispatch: "ఆర్డర్లు & రవాణా",
+        tab_payments_disburse: "చెల్లింపులు & బ్యాంక్ సమన్వయం",
+        tab_farmer_directory: "రైతు సభ్యుల జాబితా",
+        fpo_queue_title: "FPO ధృవీకరణ అవసరమైన పంట నమోదులు",
+        fpo_queue_desc: "GPS, తేమ మరియు నాణ్యతను తనిఖీ చేసి ధృవీకరించండి",
+        fpo_batch_title: "ధృవీకరించిన పంటలను బ్యాచ్‌గా ఏకీకరించండి",
+        fpo_batch_desc: "SHA-256 ప్రూఫ్ హ్యాష్ మరియు పబ్లిక్ QR టోకెన్‌ను రూపొందిస్తుంది.",
+        field_crop: "పంట పేరు",
+        field_variety: "రకం",
+        field_quality: "నాణ్యత గ్రేడ్",
+        select_harvests_pool: "ధృవీకరించిన పంటలను ఎంచుకోండి",
+        total_allocated_label: "కేటాయించిన మొత్తం బ్యాచ్ పరిమాణం",
+        btn_mint_batch: "ధృవీకరించిన బ్యాచ్ & QR రూపొందించండి →",
+        orders_logistics_title: "కొనుగోలు ఆర్డర్లు & రవాణా నిర్వహణ",
+        orders_logistics_desc: "రవాణాదారు, వాహన నంబర్ మరియు వేబిల్ నంబర్‌ను నవీకరించండి",
+        payments_recon_title: "చెల్లింపు సమన్వయం & రైతుల పంపిణీ",
+        payments_recon_desc: "బ్యాంక్ UTR ద్వారా చెల్లింపులను సరిపోల్చండి.",
+        directory_title: "FPO నమోదైన రైతు సభ్యుల జాబితా",
+        buyer_portal_badge: "సంస్థాగత కొనుగోలు పోర్టల్",
+        refresh_batches: "అందుబాటులో ఉన్న బ్యాచ్‌లు రిఫ్రెష్ చేయండి",
+        marketplace_title: "ఒప్పందానికి సిద్ధంగా ఉన్న ధృవీకరించిన బ్యాచ్‌లు",
+        marketplace_sub: "నేరుగా FPO నుండి • పూర్తిగా ట్రేస్ చేయగలదు",
+        my_orders_title: "నా కొనుగోలు ఒప్పందాలు & రాక సరుకులు",
+        my_orders_desc: "రవాణాను ట్రాక్ చేయండి మరియు ల్యాబ్ పరీక్షతో డెలివరీని నిర్ధారించండి",
+        admin_governance_badge: "సిస్టమ్ పాలన",
+        admin_title: "కిసాన్ పాస్‌పోర్ట్ వేదిక పరిపాలన",
+        admin_subtitle: "వినియోగదారు హక్కులు & ఆడిట్ ట్రైల్ ధృవీకరణ",
+        refresh_metrics: "సిస్టమ్ మెట్రిక్స్ రిఫ్రెష్ చేయండి",
+        admin_tab_users: "వినియోగదారుల జాబితా",
+        admin_tab_fpos: "FPO రిజిస్ట్రీ",
+        admin_tab_audit: "మార్చలేని ఆడిట్ లాగ్స్",
+        admin_users_title: "ప్లాట్‌ఫారమ్ వినియోగదారుల జాబితా",
+        admin_fpos_title: "నమోదైన FPO సంస్థలు",
+        admin_audit_title: "సిస్టమ్ లావాదేవీల ఆడిట్",
+        trace_badge: "పబ్లిక్ మూల ధృవపత్రం",
+        trace_title: "పొలం నుండి ప్లేట్ వరకు బ్యాచ్ ట్రేసబిలిటీ",
+        trace_subtitle: "క్రిప్టోగ్రాఫిక్ హ్యాష్ మరియు FPO గ్రేడ్ ద్వారా ధృవీకరించబడింది",
+        btn_verify_token: "టోకెన్ ధృవీకరించండి ↗",
+        footer_text: "కిసాన్ పాస్‌పోర్ట్ వేదిక • ఆఫ్‌లైన్-మొదటి వ్యవసాయ ట్రేసబిలిటీ నెట్‌వర్క్"
+      },
+      kn: {
+        brand_title: "ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್ — Kisan Passport",
+        brand_sub: "ಕೃಷಿ ವಹಿವಾಟು, ಗುರುತು ಮತ್ತು ಟ್ರೇಸಬಿಲಿಟಿ ವೇದಿಕೆ",
+        nav_fpo: "FPO ನಿರ್ವಹಣಾ ಪೋರ್ಟಲ್",
+        nav_buyer: "ಖರೀದಿದಾರರ ಪೋರ್ಟಲ್",
+        nav_admin: "ಸಿಸ್ಟಮ್ ಆಡಳಿತ ಕನ್ಸೋಲ್",
+        nav_trace: "ಸಾರ್ವಜನಿಕ QR ಟ್ರೇಸಬಿಲಿಟಿ",
+        fpo_active_badge: "ಸಕ್ರಿಯ ರೈತ ಉತ್ಪಾದಕ ಸಂಸ್ಥೆ",
+        refresh_data: "ಡೇಟಾ ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+        metric_farmers: "ನೋಂದಾಯಿತ ರೈತರು",
+        metric_farmers_sub: "ಸಕ್ರಿಯ ಸದಸ್ಯರು",
+        metric_queue: "ಪರಿಶೀಲನಾ ಸರತಿ",
+        metric_queue_sub: "ಕ್ಷೇತ್ರ ತಪಾಸಣೆಗಳು",
+        metric_batches: "ರಚಿಸಲಾದ ಬ್ಯಾಚ್‌ಗಳು",
+        metric_batches_sub: "QR ಸಂಪರ್ಕಿತ ದಾಸ್ತಾನು",
+        metric_orders: "ಖರೀದಿ ಆದೇಶಗಳು",
+        metric_orders_sub: "ಸಾಂಸ್ಥಿಕ ಒಪ್ಪಂದಗಳು",
+        metric_reconciled: "ಹೊಂದಾಣಿಕೆಯಾದ ಪಾವತಿಗಳು",
+        metric_reconciled_sub: "ಬ್ಯಾಂಕ್ ಇತ್ಯರ್ಥ",
+        tab_harvest_queue: "ಕೊಯ್ಲು ಪರಿಶೀಲನಾ ಸರತಿ",
+        tab_batch_aggregator: "ಬ್ಯಾಚ್ ಮತ್ತು QR ರಚನೆ",
+        tab_orders_dispatch: "ಆದೇಶಗಳು ಮತ್ತು ರವಾನೆ",
+        tab_payments_disburse: "ಪಾವತಿಗಳು ಮತ್ತು ಬ್ಯಾಂಕ್ ಹೊಂದಾಣಿಕೆ",
+        tab_farmer_directory: "ರೈತ ಸದಸ್ಯರ ಪಟ್ಟಿ",
+        fpo_queue_title: "FPO ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ ಇರುವ ಕೊಯ್ಲುಗಳು",
+        fpo_queue_desc: "GPS, ತೇವಾಂಶ ಮತ್ತು ಗುಣಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸಿ ದೃಢೀಕರಿಸಿ",
+        fpo_batch_title: "ಪರಿಶೀಲಿಸಿದ ಕೊಯ್ಲುಗಳನ್ನು ಬ್ಯಾಚ್ ಆಗಿ ಒಟ್ಟುಗೂಡಿಸಿ",
+        fpo_batch_desc: "SHA-256 ಹ್ಯಾಶ್ ಮತ್ತು ಸಾರ್ವಜನಿಕ QR ಟೋಕನ್ ರಚಿಸುತ್ತದೆ.",
+        field_crop: "ಬೆಳೆ ಹೆಸರು",
+        field_variety: "ತಳಿ",
+        field_quality: "ಗುಣಮಟ್ಟದ ಶ್ರೇಣಿ",
+        select_harvests_pool: "ಪರಿಶೀಲಿಸಿದ ಕೊಯ್ಲುಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        total_allocated_label: "ಹಂಚಿಕೆ ಮಾಡಿದ ಒಟ್ಟು ಬ್ಯಾಚ್ ಪ್ರಮಾಣ",
+        btn_mint_batch: "ದೃಢೀಕೃತ ಬ್ಯಾಚ್ ಮತ್ತು QR ರಚಿಸಿ →",
+        orders_logistics_title: "ಖರೀದಿ ಆದೇಶಗಳು ಮತ್ತು ಸಾಗಣೆ ನಿರ್ವಹಣೆ",
+        orders_logistics_desc: "ವಾಹನ ಸಂಖ್ಯೆ ಮತ್ತು ವೇಬಿಲ್ ವಿವರಗಳನ್ನು ನವೀಕರಿಸಿ",
+        payments_recon_title: "ಪಾವತಿ ಹೊಂದಾಣಿಕೆ ಮತ್ತು ರೈತರ ವಿತರಣೆ",
+        payments_recon_desc: "ಬ್ಯಾಂಕ್ UTR ಜೊತೆ ಪಾವತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        directory_title: "FPO ನೋಂದಾಯಿತ ರೈತ ಸದಸ್ಯರ ಪಟ್ಟಿ",
+        buyer_portal_badge: "ಸಾಂಸ್ಥಿಕ ಖರೀದಿ ಪೋರ್ಟಲ್",
+        refresh_batches: "ಲಭ್ಯವಿರುವ ಬ್ಯಾಚ್‌ಗಳನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+        marketplace_title: "ಒಪ್ಪಂದಕ್ಕೆ ಲಭ್ಯವಿರುವ ದೃಢೀಕೃತ ಬ್ಯಾಚ್‌ಗಳು",
+        marketplace_sub: "ನೇರ FPO ಮೂಲ • ಸಂಪೂರ್ಣ ಟ್ರೇಸಬಲ್",
+        my_orders_title: "ನನ್ನ ಖರೀದಿ ಒಪ್ಪಂದಗಳು ಮತ್ತು ಸರಕುಗಳು",
+        my_orders_desc: "ಸಾಗಣೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ ಮತ್ತು ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಯೊಂದಿಗೆ ಸ್ವೀಕರಿಸಿ",
+        admin_governance_badge: "ಸಿಸ್ಟಮ್ ಆಡಳಿತ",
+        admin_title: "ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್ ಆಡಳಿತ",
+        admin_subtitle: "ಬಳಕೆದಾರರ ಪ್ರವೇಶ ಮತ್ತು ಆಡಿಟ್ ದಾಖಲೆಗಳು",
+        refresh_metrics: "ಮೆಟ್ರಿಕ್ಸ್ ರಿಫ್ರೆಶ್ ಮಾಡಿ",
+        admin_tab_users: "ಬಳಕೆದಾರರ ಪಟ್ಟಿ",
+        admin_tab_fpos: "FPO ನೋಂದಣಿ",
+        admin_tab_audit: "ಬದಲಾಗದ ಆಡಿಟ್ ಲಾಗ್‌ಗಳು",
+        admin_users_title: "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಬಳಕೆದಾರರ ಪಟ್ಟಿ",
+        admin_fpos_title: "ನೋಂದಾಯಿತ FPO ಸಂಸ್ಥೆಗಳು",
+        admin_audit_title: "ಸಿಸ್ಟಮ್ ವಹಿವಾಟು ಆಡಿಟ್",
+        trace_badge: "ಸಾರ್ವಜನಿಕ ಮೂಲ ಪ್ರಮಾಣಪತ್ರ",
+        trace_title: "ಹೊಲದಿಂದ ತಟ್ಟೆಯವರೆಗೆ ಬ್ಯಾಚ್ ಟ್ರೇಸಬಿಲಿಟಿ",
+        trace_subtitle: "ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಹ್ಯಾಶ್ ಮತ್ತು FPO ಗುಣಮಟ್ಟದಿಂದ ದೃಢೀಕರಿಸಲಾಗಿದೆ",
+        btn_verify_token: "ಟೋಕನ್ ಪರಿಶೀಲಿಸಿ ↗",
+        footer_text: "ಕಿಸಾನ್ ಪಾಸ್‌ಪೋರ್ಟ್ ವೇದಿಕೆ • ಆಫ್‌ಲೈನ್-ಮೊದಲ ಕೃಷಿ ಟ್ರೇಸಬಿಲಿಟಿ ನೆಟ್‌ವರ್ಕ್"
+      },
+      ml: {
+        brand_title: "കിസാൻ പാസ്പോർട്ട് — Kisan Passport",
+        brand_sub: "കാർഷിക ഇടപാട്, തിരിച്ചറിയൽ & ട്രേസബിലിറ്റി പ്ലാറ്റ്‌ഫോം",
+        nav_fpo: "FPO മാനേജ്‌മെന്റ് പോർട്ടൽ",
+        nav_buyer: "വാങ്ങുന്നയാളുടെ പോർട്ടൽ",
+        nav_admin: "സിസ്റ്റം അഡ്മിൻ കൺസോൾ",
+        nav_trace: "പൊതു QR ട്രേസബിലിറ്റി",
+        fpo_active_badge: "സജീവ കർഷക ഉത്പാദക സംഘടന",
+        refresh_data: "ഡാറ്റ പുതുക്കുക",
+        metric_farmers: "രജിസ്റ്റർ ചെയ്ത കർഷകർ",
+        metric_farmers_sub: "സജീവ അംഗങ്ങൾ",
+        metric_queue: "പരിശോധന നിര",
+        metric_queue_sub: "ഫീൽഡ് പരിശോധനകൾ",
+        metric_batches: "നിർമ്മിച്ച ബാച്ചുകൾ",
+        metric_batches_sub: "QR ബന്ധിത സ്റ്റോക്ക്",
+        metric_orders: "വാങ്ങൽ ഓർഡറുകൾ",
+        metric_orders_sub: "സ്ഥാപന കരാറുകൾ",
+        metric_reconciled: "സ്ഥിരീകരിച്ച പേയ്‌മെന്റുകൾ",
+        metric_reconciled_sub: "ബാങ്ക് തീർപ്പാക്കൽ",
+        tab_harvest_queue: "വിളവെടുപ്പ് പരിശോധന നിര",
+        tab_batch_aggregator: "ബാച്ച് നിർമ്മാണവും QR ഉം",
+        tab_orders_dispatch: "ഓർഡറുകളും ഡിസ്പാച്ചും",
+        tab_payments_disburse: "പേയ്‌മെന്റുകളും ബാങ്ക് പൊരുത്തപ്പെടുത്തലും",
+        tab_farmer_directory: "കർഷക അംഗങ്ങളുടെ പട്ടിക",
+        fpo_queue_title: "FPO പരിശോധന ആവശ്യമുള്ള വിളവെടുപ്പുകൾ",
+        fpo_queue_desc: "GPS, ഈർപ്പം, ഗുണനിലവാരം എന്നിവ പരിശോധിച്ച് സാക്ഷ്യപ്പെടുത്തുക",
+        fpo_batch_title: "പരിശോധിച്ച വിളവെടുപ്പുകൾ ബാച്ചായി സംയോജിപ്പിക്കുക",
+        fpo_batch_desc: "SHA-256 ഹാഷും പൊതു QR ടോക്കണും നിർമ്മിക്കുന്നു.",
+        field_crop: "വിളയുടെ പേര്",
+        field_variety: "ഇനം",
+        field_quality: "ഗുണനിലവാര ഗ്രേഡ്",
+        select_harvests_pool: "പരിശോധിച്ച വിളവെടുപ്പുകൾ തിരഞ്ഞെടുക്കുക",
+        total_allocated_label: "അനുവദിച്ച ആകെ ബാച്ച് അളവ്",
+        btn_mint_batch: "സാക്ഷ്യപ്പെടുത്തിയ ബാച്ചും QR ഉം നിർമ്മിക്കുക →",
+        orders_logistics_title: "വാങ്ങൽ ഓർഡറുകളും ഗതാഗതവും",
+        orders_logistics_desc: "വാഹന നമ്പറും വേബിൽ വിവരങ്ങളും പുതുക്കുക",
+        payments_recon_title: "പേയ്‌മെന്റ് പൊരുത്തപ്പെടുത്തലും കർഷക വിതരണവും",
+        payments_recon_desc: "ബാങ്ക് UTR ഉപയോഗിച്ച് പേയ്‌മെന്റുകൾ പരിശോധിക്കുക.",
+        directory_title: "FPO രജിസ്റ്റർ ചെയ്ത കർഷക അംഗങ്ങൾ",
+        buyer_portal_badge: "സ്ഥാപന വാങ്ങൽ പോർട്ടൽ",
+        refresh_batches: "ലഭ്യമായ ബാച്ചുകൾ പുതുക്കുക",
+        marketplace_title: "കരാറിന് ലഭ്യമായ സാക്ഷ്യപ്പെടുത്തിയ ബാച്ചുകൾ",
+        marketplace_sub: "നേരിട്ടുള്ള FPO • പൂർണ്ണമായും ട്രേസ് ചെയ്യാവുന്നത്",
+        my_orders_title: "എന്റെ വാങ്ങൽ കരാറുകളും ചരക്കുകളും",
+        my_orders_desc: "ഗതാഗതം ട്രാക്ക് ചെയ്ത് ലാബ് പരിശോധനയോടെ ഡെലിവറി സ്ഥിരീകരിക്കുക",
+        admin_governance_badge: "സിസ്റ്റം ഭരണം",
+        admin_title: "കിസാൻ പാസ്പോർട്ട് പ്ലാറ്റ്‌ഫോം ഭരണം",
+        admin_subtitle: "ഉപയോക്തൃ അവകാശങ്ങളും ഓഡിറ്റ് പരിശോധനയും",
+        refresh_metrics: "മെട്രിക്സ് പുതുക്കുക",
+        admin_tab_users: "ഉപയോക്തൃ പട്ടിക",
+        admin_tab_fpos: "FPO രജിസ്ട്രി",
+        admin_tab_audit: "ഓഡിറ്റ് ലോഗുകൾ",
+        admin_users_title: "പ്ലാറ്റ്‌ഫോം ഉപയോക്തൃ പട്ടിക",
+        admin_fpos_title: "രജിസ്റ്റർ ചെയ്ത FPO സംഘടനകൾ",
+        admin_audit_title: "സിസ്റ്റം ഇടപാട് ഓഡിറ്റ്",
+        trace_badge: "പൊതു ഉറവിട സർട്ടിഫിക്കറ്റ്",
+        trace_title: "പാടത്ത് നിന്ന് തീൻമേശയിലേക്ക് ബാച്ച് ട്രേസബിലിറ്റി",
+        trace_subtitle: "ക്രിപ്‌റ്റോഗ്രാഫിക് ഹാഷും FPO ഗ്രേഡും ഉപയോഗിച്ച് പരിശോധിച്ചു",
+        btn_verify_token: "ടോക്കൺ പരിശോധിക്കുക ↗",
+        footer_text: "കിസാൻ പാസ്പോർട്ട് പ്ലാറ്റ്‌ഫോം • ഓഫ്‌ലൈൻ-ആദ്യ കാർഷിക ട്രേസബിലിറ്റി ശൃംഖല"
+      },
+      bn: {
+        brand_title: "কিসান পাসপোর্ট — Kisan Passport",
+        brand_sub: "কৃষি লেনদেন, পরিচয় ও ট্রেসেবিলিটি প্ল্যাটফর্ম",
+        nav_fpo: "FPO পরিচালনা পোর্টাল",
+        nav_buyer: "ক্রেতা ক্রয় পোর্টাল",
+        nav_admin: "সিস্টেম অ্যাডমিন কনসোল",
+        nav_trace: "পাবলিক QR ট্রেসেবিলিটি",
+        fpo_active_badge: "সক্রিয় কৃষক উৎপাদনকারী সংস্থা",
+        refresh_data: "তথ্য রিফ্রেশ করুন",
+        metric_farmers: "নিবন্ধিত কৃষক",
+        metric_farmers_sub: "সক্রিয় সদস্য",
+        metric_queue: "যাচাইকরণ সারি",
+        metric_queue_sub: "মাঠ পরিদর্শন",
+        metric_batches: "তৈরি ব্যাচ",
+        metric_batches_sub: "QR সংযুক্ত মজুত",
+        metric_orders: "ক্রয় আদেশ",
+        metric_orders_sub: "প্রাতিষ্ঠানিক চুক্তি",
+        metric_reconciled: "সমন্বিত পেমেন্ট",
+        metric_reconciled_sub: "ব্যাংক নিষ্পত্তি",
+        tab_harvest_queue: "ফসল যাচাই সারি",
+        tab_batch_aggregator: "ব্যাচ তৈরি ও QR",
+        tab_orders_dispatch: "অর্ডার ও প্রেরণ",
+        tab_payments_disburse: "পেমেন্ট ও ব্যাংক সমন্বয়",
+        tab_farmer_directory: "কৃষক সদস্য তালিকা",
+        fpo_queue_title: "FPO যাচাইয়ের জন্য অপেক্ষমাণ ফসল",
+        fpo_queue_desc: "GPS, আর্দ্রতা ও মান পরীক্ষা করে প্রত্যয়ন করুন",
+        fpo_batch_title: "যাচাইকৃত ফসল একত্রিত করে ব্যাচ তৈরি করুন",
+        fpo_batch_desc: "SHA-256 প্রুফ হ্যাশ এবং পাবলিক QR টোকেন তৈরি করে।",
+        field_crop: "ফসলের নাম",
+        field_variety: "জাত",
+        field_quality: "গুণমান গ্রেড",
+        select_harvests_pool: "যাচাইকৃত ফসল নির্বাচন করুন",
+        total_allocated_label: "মোট বরাদ্দকৃত ব্যাচ পরিমাণ",
+        btn_mint_batch: "প্রত্যয়িত ব্যাচ ও QR তৈরি করুন →",
+        orders_logistics_title: "ক্রয় আদেশ ও পরিবহন পরিচালনা",
+        orders_logistics_desc: "যানবাহন নম্বর ও ওয়েবিল তথ্য আপডেট করুন",
+        payments_recon_title: "পেমেন্ট সমন্বয় ও কৃষক বণ্টন",
+        payments_recon_desc: "ব্যাংক UTR এর সাথে পেমেন্ট যাচাই করুন।",
+        directory_title: "FPO নিবন্ধিত কৃষক তালিকা",
+        buyer_portal_badge: "প্রাতিষ্ঠানিক ক্রেতা পোর্টাল",
+        refresh_batches: "উপলব্ধ ব্যাচ রিফ্রেশ করুন",
+        marketplace_title: "চুক্তির জন্য উপলব্ধ প্রত্যয়িত ব্যাচ",
+        marketplace_sub: "সরাসরি FPO থেকে • সম্পূর্ণ ট্রেসযোগ্য",
+        my_orders_title: "আমার ক্রয় চুক্তি ও চালান",
+        my_orders_desc: "পরিবহন ট্র্যাক করুন এবং ল্যাব পরীক্ষার মাধ্যমে ডেলিভারি নিশ্চিত করুন",
+        admin_governance_badge: "সিস্টেম শাসন",
+        admin_title: "কিসান পাসপোর্ট প্রশাসন",
+        admin_subtitle: "ব্যবহারকারীর ভূমিকা ও অডিট ট্রেইল যাচাই",
+        refresh_metrics: "মেট্রিক্স রিফ্রেশ করুন",
+        admin_tab_users: "ব্যবহারকারী তালিকা",
+        admin_tab_fpos: "FPO নিবন্ধন",
+        admin_tab_audit: "অপরিবর্তনীয় অডিট লগ",
+        admin_users_title: "প্ল্যাটফর্ম ব্যবহারকারী তালিকা",
+        admin_fpos_title: "নিবন্ধিত FPO সংস্থা",
+        admin_audit_title: "সিস্টেম লেনদেন অডিট",
+        trace_badge: "পাবলিক উৎস শংসাপত্র",
+        trace_title: "খামার থেকে প্লেট ব্যাচ ট্রেসেবিলিটি",
+        trace_subtitle: "ক্রিপ্টোগ্রাফিক হ্যাশ ও FPO গ্রেড দ্বারা যাচাইকৃত",
+        btn_verify_token: "টোকেন যাচাই করুন ↗",
+        footer_text: "কিসান পাসপোর্ট প্ল্যাটফর্ম • অফলাইন-প্রথম কৃষি ট্রেসেবিলিটি নেটওয়ার্ক"
+      },
+      gu: {
+        brand_title: "કિસાન પાસપોર્ટ — Kisan Passport",
+        brand_sub: "કૃષિ વ્યવહાર, ઓળખ અને ટ્રેસેબિલિટી પ્લેટફોર્મ",
+        nav_fpo: "FPO મેનેજમેન્ટ પોર્ટલ",
+        nav_buyer: "ખરીદદાર પોર્ટલ",
+        nav_admin: "સિસ્ટમ એડમિન કન્સોલ",
+        nav_trace: "જાહેર QR ટ્રેસેબિલિટી",
+        fpo_active_badge: "સક્રિય ખેડૂત ઉત્પાદક સંગઠન",
+        refresh_data: "ડેટા રિફ્રેશ કરો",
+        metric_farmers: "નોંધાયેલા ખેડૂતો",
+        metric_farmers_sub: "સક્રિય સભ્યો",
+        metric_queue: "ચકાસણી કતાર",
+        metric_queue_sub: "ખેતર નિરીક્ષણ",
+        metric_batches: "બનાવેલી બેચ",
+        metric_batches_sub: "QR જોડાયેલ સ્ટોક",
+        metric_orders: "ખરીદ ઓર્ડર્સ",
+        metric_orders_sub: "સંસ્થાકીય કરાર",
+        metric_reconciled: "મેળવેલ ચુકવણીઓ",
+        metric_reconciled_sub: "બેંક પતાવટ",
+        tab_harvest_queue: "પાક ચકાસણી કતાર",
+        tab_batch_aggregator: "બેચ અને QR નિર્માણ",
+        tab_orders_dispatch: "ઓર્ડર્સ અને ડિસ્પેચ",
+        tab_payments_disburse: "ચુકવણી અને બેંક મેળવણી",
+        tab_farmer_directory: "ખેડૂત સભ્ય યાદી",
+        fpo_queue_title: "FPO ચકાસણી માટે બાકી પાક નોંધણી",
+        fpo_queue_desc: "GPS, ભેજ અને ગુણવત્તા ચકાસીને પ્રમાણિત કરો",
+        fpo_batch_title: "ચકાસાયેલ પાકને બેચમાં એકત્રિત કરો",
+        fpo_batch_desc: "SHA-256 પ્રૂફ હેશ અને જાહેર QR ટોકન બનાવે છે.",
+        field_crop: "પાકનું નામ",
+        field_variety: "જાત",
+        field_quality: "ગુણવત્તા ગ્રેડ",
+        select_harvests_pool: "ચકાસાયેલ પાક પસંદ કરો",
+        total_allocated_label: "ફાળવેલ કુલ બેચ જથ્થો",
+        btn_mint_batch: "પ્રમાણિત બેચ અને QR બનાવો →",
+        orders_logistics_title: "ખરીદ ઓર્ડર્સ અને પરિવહન વ્યવસ્થાપન",
+        orders_logistics_desc: "વાહન નંબર અને વેબિલ વિગતો અપડેટ કરો",
+        payments_recon_title: "ચુકવણી મેળવણી અને ખેડૂત વિતરણ",
+        payments_recon_desc: "બેંક UTR સાથે ચુકવણી ચકાસો.",
+        directory_title: "FPO નોંધાયેલા ખેડૂત સભ્યો",
+        buyer_portal_badge: "સંસ્થાકીય ખરીદ પોર્ટલ",
+        refresh_batches: "ઉપલબ્ધ બેચ રિફ્રેશ કરો",
+        marketplace_title: "કરાર માટે ઉપલબ્ધ પ્રમાણિત બેચ",
+        marketplace_sub: "સીધું FPO દ્વારા • સંપૂર્ણ ટ્રેસેબલ",
+        my_orders_title: "મારા ખરીદ કરાર અને માલ",
+        my_orders_desc: "વાહન ટ્રેક કરો અને લેબ તપાસ સાથે ડિલિવરી સ્વીકારો",
+        admin_governance_badge: "સિસ્ટમ શાસન",
+        admin_title: "કિસાન પાસપોર્ટ વહીવટ",
+        admin_subtitle: "વપરાશકર્તા ભૂમિકાઓ અને ઓડિટ ટ્રેઇલ ચકાસણી",
+        refresh_metrics: "મેટ્રિક્સ રિફ્રેશ કરો",
+        admin_tab_users: "વપરાશકર્તા યાદી",
+        admin_tab_fpos: "FPO રજિસ્ટ્રી",
+        admin_tab_audit: "અપરિવર્તનીય ઓડિટ લોગ્સ",
+        admin_users_title: "પ્લેટફોર્મ વપરાશકર્તા યાદી",
+        admin_fpos_title: "નોંધાયેલી FPO સંસ્થાઓ",
+        admin_audit_title: "સિસ્ટમ વ્યવહાર ઓડિટ",
+        trace_badge: "જાહેર મૂળ પ્રમાણપત્ર",
+        trace_title: "ખેતરથી થાળી સુધી બેચ ટ્રેસેબિલિટી",
+        trace_subtitle: "ક્રિપ્ટોગ્રાફિક હેશ અને FPO ગ્રેડ દ્વારા પ્રમાણિત",
+        btn_verify_token: "ટોકન ચકાસો ↗",
+        footer_text: "કિસાન પાસપોર્ટ પ્લેટફોર્મ • ઓફલાઇન-પ્રથમ કૃષિ ટ્રેસેબિલિટી નેટવર્ક"
+      },
+      pa: {
+        brand_title: "ਕਿਸਾਨ ਪਾਸਪੋਰਟ — Kisan Passport",
+        brand_sub: "ਖੇਤੀਬਾੜੀ ਲੈਣ-ਦੇਣ, ਪਛਾਣ ਅਤੇ ਟਰੇਸੇਬਿਲਟੀ ਪਲੇਟਫਾਰਮ",
+        nav_fpo: "FPO ਪ੍ਰਬੰਧਨ ਪੋਰਟਲ",
+        nav_buyer: "ਖਰੀਦਦਾਰ ਪੋਰਟਲ",
+        nav_admin: "ਸਿਸਟਮ ਐਡਮਿਨ ਕੰਸੋਲ",
+        nav_trace: "ਜਨਤਕ QR ਟਰੇਸੇਬਿਲਟੀ",
+        fpo_active_badge: "ਸਰਗਰਮ ਕਿਸਾਨ ਉਤਪਾਦਕ ਸੰਗਠਨ",
+        refresh_data: "ਡੇਟਾ ਤਾਜ਼ਾ ਕਰੋ",
+        metric_farmers: "ਰਜਿਸਟਰਡ ਕਿਸਾਨ",
+        metric_farmers_sub: "ਸਰਗਰਮ ਮੈਂਬਰ",
+        metric_queue: "ਤਸਦੀਕ ਕਤਾਰ",
+        metric_queue_sub: "ਖੇਤ ਨਿਰੀਖਣ",
+        metric_batches: "ਬਣਾਏ ਬੈਚ",
+        metric_batches_sub: "QR ਜੁੜਿਆ ਸਟਾਕ",
+        metric_orders: "ਖਰੀਦ ਆਰਡਰ",
+        metric_orders_sub: "ਸੰਸਥਾਗਤ ਇਕਰਾਰ",
+        metric_reconciled: "ਮੇਲ ਖਾਂਦੀਆਂ ਅਦਾਇਗੀਆਂ",
+        metric_reconciled_sub: "ਬੈਂਕ ਨਿਪਟਾਰਾ",
+        tab_harvest_queue: "ਫਸਲ ਤਸਦੀਕ ਕਤਾਰ",
+        tab_batch_aggregator: "ਬੈਚ ਅਤੇ QR ਨਿਰਮਾਣ",
+        tab_orders_dispatch: "ਆਰਡਰ ਅਤੇ ਭੇਜਣ",
+        tab_payments_disburse: "ਅਦਾਇਗੀਆਂ ਅਤੇ ਬੈਂਕ ਮੇਲ",
+        tab_farmer_directory: "ਕਿਸਾਨ ਮੈਂਬਰ ਸੂਚੀ",
+        fpo_queue_title: "FPO ਤਸਦੀਕ ਲਈ ਬਕਾਇਆ ਫਸਲ ਐਂਟਰੀਆਂ",
+        fpo_queue_desc: "GPS, ਨਮੀ ਅਤੇ ਗੁਣਵੱਤਾ ਦੀ ਜਾਂਚ ਕਰਕੇ ਪ੍ਰਮਾਣਿਤ ਕਰੋ",
+        fpo_batch_title: "ਤਸਦੀਕਸ਼ੁਦਾ ਫਸਲਾਂ ਨੂੰ ਬੈਚ ਵਿੱਚ ਇਕੱਠਾ ਕਰੋ",
+        fpo_batch_desc: "SHA-256 ਪ੍ਰੂਫ ਹੈਸ਼ ਅਤੇ ਜਨਤਕ QR ਟੋਕਨ ਬਣਾਉਂਦਾ ਹੈ।",
+        field_crop: "ਫਸਲ ਦਾ ਨਾਮ",
+        field_variety: "ਕਿਸਮ",
+        field_quality: "ਗੁਣਵੱਤਾ ਗ੍ਰੇਡ",
+        select_harvests_pool: "ਤਸਦੀਕਸ਼ੁਦਾ ਫਸਲਾਂ ਚੁਣੋ",
+        total_allocated_label: "ਕੁੱਲ ਨਿਰਧਾਰਤ ਬੈਚ ਮਾਤਰਾ",
+        btn_mint_batch: "ਪ੍ਰਮਾਣਿਤ ਬੈਚ ਅਤੇ QR ਬਣਾਓ →",
+        orders_logistics_title: "ਖਰੀਦ ਆਰਡਰ ਅਤੇ ਆਵਾਜਾਈ ਪ੍ਰਬੰਧਨ",
+        orders_logistics_desc: "ਵਾਹਨ ਨੰਬਰ ਅਤੇ ਵੇਅਬਿੱਲ ਵੇਰਵੇ ਅੱਪਡੇਟ ਕਰੋ",
+        payments_recon_title: "ਭੁਗਤਾਨ ਮੇਲ ਅਤੇ ਕਿਸਾਨ ਵੰਡ",
+        payments_recon_desc: "ਬੈਂਕ UTR ਨਾਲ ਭੁਗਤਾਨਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+        directory_title: "FPO ਰਜਿਸਟਰਡ ਕਿਸਾਨ ਮੈਂਬਰ",
+        buyer_portal_badge: "ਸੰਸਥਾਗਤ ਖਰੀਦ ਪੋਰਟਲ",
+        refresh_batches: "ਉਪਲਬਧ ਬੈਚ ਤਾਜ਼ਾ ਕਰੋ",
+        marketplace_title: "ਇਕਰਾਰਨਾਮੇ ਲਈ ਉਪਲਬਧ ਪ੍ਰਮਾਣਿਤ ਬੈਚ",
+        marketplace_sub: "ਸਿੱਧੇ FPO ਤੋਂ • ਪੂਰੀ ਤਰ੍ਹਾਂ ਟਰੇਸ ਕਰਨ ਯੋਗ",
+        my_orders_title: "ਮੇਰੇ ਖਰੀਦ ਇਕਰਾਰ ਅਤੇ ਖੇਪਾਂ",
+        my_orders_desc: "ਆਵਾਜਾਈ ਨੂੰ ਟਰੈਕ ਕਰੋ ਅਤੇ ਲੈਬ ਜਾਂਚ ਨਾਲ ਡਿਲੀਵਰੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+        admin_governance_badge: "ਸਿਸਟਮ ਪ੍ਰਸ਼ਾਸਨ",
+        admin_title: "ਕਿਸਾਨ ਪਾਸਪੋਰਟ ਪ੍ਰਸ਼ਾਸਨ",
+        admin_subtitle: "ਵਰਤੋਂਕਾਰ ਅਧਿਕਾਰ ਅਤੇ ਆਡਿਟ ਟ੍ਰੇਲ ਤਸਦੀਕ",
+        refresh_metrics: "ਮੈਟ੍ਰਿਕਸ ਤਾਜ਼ਾ ਕਰੋ",
+        admin_tab_users: "ਵਰਤੋਂਕਾਰ ਸੂਚੀ",
+        admin_tab_fpos: "FPO ਰਜਿਸਟਰੀ",
+        admin_tab_audit: "ਅਟੱਲ ਆਡਿਟ ਲੌਗ",
+        admin_users_title: "ਪਲੇਟਫਾਰਮ ਵਰਤੋਂਕਾਰ ਸੂਚੀ",
+        admin_fpos_title: "ਰਜਿਸਟਰਡ FPO ਸੰਗਠਨ",
+        admin_audit_title: "ਸਿਸਟਮ ਲੈਣ-ਦੇਣ ਆਡਿਟ",
+        trace_badge: "ਜਨਤਕ ਮੂਲ ਸਰਟੀਫਿਕੇਟ",
+        trace_title: "ਖੇਤ ਤੋਂ ਥਾਲੀ ਤੱਕ ਬੈਚ ਟਰੇਸੇਬਿਲਟੀ",
+        trace_subtitle: "ਕ੍ਰਿਪਟੋਗ੍ਰਾਫਿਕ ਹੈਸ਼ ਅਤੇ FPO ਗ੍ਰੇਡ ਦੁਆਰਾ ਪ੍ਰਮਾਣਿਤ",
+        btn_verify_token: "ਟੋਕਨ ਤਸਦੀਕ ਕਰੋ ↗",
+        footer_text: "ਕਿਸਾਨ ਪਾਸਪੋਰਟ ਪਲੇਟਫਾਰਮ • ਆਫਲਾਈਨ-ਪਹਿਲਾ ਖੇਤੀ ਟਰੇਸੇਬਿਲਟੀ ਨੈੱਟਵਰਕ"
+      }
+    };
+
+    function setLanguage(lang) {
+      const supported = ['en', 'hi', 'mr', 'ta', 'te', 'kn', 'ml', 'bn', 'gu', 'pa'];
+      currentLang = supported.includes(lang) ? lang : 'en';
+      localStorage.setItem('kp_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      const sel = document.getElementById('portal-lang-select');
+      if (sel) sel.value = currentLang;
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.innerText = dict[key] || I18N.en[key] || el.innerText;
+      });
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const content = document.getElementById('toast-content');
+      toast.classList.remove('hidden');
+      content.className = isError 
+        ? 'p-4 rounded-xl text-sm flex items-center justify-between border bg-red-50 text-red-800 border-red-200 shadow-sm'
+        : 'p-4 rounded-xl text-sm flex items-center justify-between border bg-emerald-50 text-emerald-800 border-emerald-200 shadow-sm';
+      content.innerHTML = `<span>${msg}</span><button onclick="document.getElementById('toast').classList.add('hidden')" class="font-bold ml-4">✕</button>`;
+      setTimeout(() => toast.classList.add('hidden'), 5000);
+    }
+
+    async function apiRequest(endpoint, method = 'GET', body = null) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+      
+      const config = { method, headers };
+      if (body) config.body = JSON.stringify(body);
+
+      const res = await fetch(`${API}${endpoint}`, config);
+      if (res.status === 401) {
+        logout();
+        openAuthModal();
+        throw new Error('Authentication required');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function renderAuthHeader() {
+      const container = document.getElementById('auth-header-container');
+      if (currentUser) {
+        container.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full font-bold uppercase bg-emerald-800 border border-emerald-700 text-emerald-200">
+              ${currentUser.role}
+            </span>
+            <span class="font-bold text-white max-w-[140px] truncate">${currentUser.full_name}</span>
+            <button onclick="logout()" class="px-2.5 py-1 rounded bg-red-800/80 hover:bg-red-700 text-white font-semibold transition ml-1">
+              Sign Out
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button onclick="openAuthModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition shadow-sm">
+            Sign In / Register
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('modal-auth').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('modal-auth').classList.add('hidden');
+    }
+
+    function setAuthMode(mode) {
+      if (mode === 'login') {
+        document.getElementById('form-login').classList.remove('hidden');
+        document.getElementById('form-register').classList.add('hidden');
+        document.getElementById('auth-tab-login').className = 'pb-2 border-b-2 border-emerald-600 text-emerald-800 flex-1 text-center';
+        document.getElementById('auth-tab-register').className = 'pb-2 border-b-2 border-transparent text-slate-400 flex-1 text-center';
+      } else {
+        document.getElementById('form-login').classList.add('hidden');
+        document.getElementById('form-register').classList.remove('hidden');
+        document.getElementById('auth-tab-login').className = 'pb-2 border-b-2 border-transparent text-slate-400 flex-1 text-center';
+        document.getElementById('auth-tab-register').className = 'pb-2 border-b-2 border-emerald-600 text-emerald-800 flex-1 text-center';
+      }
+    }
+
+    function toggleRegFields() {
+      const role = document.getElementById('reg-role').value;
+      document.getElementById('reg-farmer-fields').classList.toggle('hidden', role !== 'FARMER');
+      document.getElementById('reg-fpo-fields').classList.toggle('hidden', role !== 'FPO');
+      document.getElementById('reg-buyer-fields').classList.toggle('hidden', role !== 'BUYER');
+    }
+
+    async function fillAndLogin(phone, pass, expectedRole) {
+      document.getElementById('login-phone').value = phone;
+      document.getElementById('login-pass').value = pass;
+      await submitLogin();
+    }
+
+    async function submitLogin() {
+      const phone = document.getElementById('login-phone').value.trim();
+      const pass = document.getElementById('login-pass').value.trim();
+      if (!phone || !pass) return showToast('Please enter mobile number and password', true);
+
+      try {
+        const res = await apiRequest('/auth/login', 'POST', { phone_number: phone, password: pass });
+        currentToken = res.access_token;
+        localStorage.setItem('kp_token', currentToken);
+        await initSession();
+        closeAuthModal();
+        showToast(`Welcome back, ${res.full_name}! (${res.role})`);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function submitRegister() {
+      const role = document.getElementById('reg-role').value;
+      const name = document.getElementById('reg-name').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const pass = document.getElementById('reg-pass').value.trim();
+      if (!name || !phone || !pass) return showToast('Please fill all required fields', true);
+
+      try {
+        let res;
+        if (role === 'FARMER') {
+          res = await apiRequest('/auth/register/farmer', 'POST', {
+            full_name: name,
+            phone_number: phone,
+            password: pass,
+            village: document.getElementById('reg-village').value.trim() || 'Baramati',
+            district: document.getElementById('reg-district').value.trim() || 'Pune'
+          });
+        } else if (role === 'FPO') {
+          res = await apiRequest('/auth/register/fpo', 'POST', {
+            organization_name: name,
+            organization_code: document.getElementById('reg-fpo-code').value.trim() || `FPO-${Date.now().toString().slice(-4)}`,
+            contact_person: name,
+            phone_number: phone,
+            password: pass,
+            district: 'Pune',
+            state: 'Maharashtra'
+          });
+        } else {
+          res = await apiRequest('/auth/register/buyer', 'POST', {
+            company_name: name,
+            contact_person: name,
+            phone_number: phone,
+            password: pass,
+            delivery_address: document.getElementById('reg-buyer-address').value.trim() || 'Processing Plant'
+          });
+        }
+
+        currentToken = res.access_token;
+        localStorage.setItem('kp_token', currentToken);
+        await initSession();
+        closeAuthModal();
+        showToast(`Registration successful! Logged in as ${res.full_name}`);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function logout() {
+      currentToken = null;
+      currentUser = null;
+      localStorage.removeItem('kp_token');
+      renderAuthHeader();
+      updateNavigationForRole(null);
+      switchPortal('trace');
+      showToast('Signed out successfully.');
+    }
+
+    function updateNavigationForRole(role) {
+      const deniedBanner = document.getElementById('access-denied-banner');
+      deniedBanner.classList.add('hidden');
+
+      // Adjust Tab visual emphasis
+      const fpoTab = document.getElementById('nav-fpo');
+      const buyerTab = document.getElementById('nav-buyer');
+      const adminTab = document.getElementById('nav-admin');
+
+      if (!role) {
+        fpoTab.classList.remove('opacity-40');
+        buyerTab.classList.remove('opacity-40');
+        adminTab.classList.remove('opacity-40');
+        return;
+      }
+
+      fpoTab.classList.toggle('opacity-40', role !== 'FPO' && role !== 'ADMIN');
+      buyerTab.classList.toggle('opacity-40', role !== 'BUYER' && role !== 'ADMIN');
+      adminTab.classList.toggle('opacity-40', role !== 'ADMIN');
+    }
+
+    async function initSession() {
+      if (!currentToken) {
+        renderAuthHeader();
+        updateNavigationForRole(null);
+        return;
+      }
+      try {
+        currentUser = await apiRequest('/auth/me');
+        renderAuthHeader();
+        updateNavigationForRole(currentUser.role);
+
+        if (currentUser.role === 'FPO') switchPortal('fpo');
+        else if (currentUser.role === 'BUYER') switchPortal('buyer');
+        else if (currentUser.role === 'ADMIN') switchPortal('admin');
+        else switchPortal('trace');
+      } catch (e) {
+        logout();
+      }
+    }
+
+    function switchPortal(portalId) {
+      const deniedBanner = document.getElementById('access-denied-banner');
+      deniedBanner.classList.add('hidden');
+
+      // Role Permission Check
+      if (portalId === 'fpo' && (!currentUser || (currentUser.role !== 'FPO' && currentUser.role !== 'ADMIN'))) {
+        deniedBanner.classList.remove('hidden');
+        document.getElementById('access-denied-message').innerText = currentUser 
+          ? `Access Denied: Your account role is ${currentUser.role}. FPO Portal requires an FPO Administrator account.`
+          : "Please Sign In to access the FPO Management Portal.";
+        return;
+      }
+
+      if (portalId === 'buyer' && (!currentUser || (currentUser.role !== 'BUYER' && currentUser.role !== 'ADMIN'))) {
+        deniedBanner.classList.remove('hidden');
+        document.getElementById('access-denied-message').innerText = currentUser 
+          ? `Access Denied: Your account role is ${currentUser.role}. Buyer Portal requires an Institutional Buyer account.`
+          : "Please Sign In to access the Buyer Procurement Portal.";
+        return;
+      }
+
+      if (portalId === 'admin' && (!currentUser || currentUser.role !== 'ADMIN')) {
+        deniedBanner.classList.remove('hidden');
+        document.getElementById('access-denied-message').innerText = currentUser 
+          ? `Access Denied: Your account role is ${currentUser.role}. Admin Console requires Platform Admin credentials.`
+          : "Please Sign In with Admin credentials to access Platform Administration.";
+        return;
+      }
+
+      ['fpo', 'buyer', 'admin', 'trace'].forEach(p => {
+        document.getElementById(`portal-${p}`).classList.add('hidden');
+        document.getElementById(`nav-${p}`).className = 'py-3.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2';
+      });
+      document.getElementById(`portal-${portalId}`).classList.remove('hidden');
+      document.getElementById(`nav-${portalId}`).className = 'py-3.5 border-b-2 border-emerald-600 text-emerald-800 font-bold flex items-center gap-2';
+
+      if (portalId === 'fpo') loadFpoData();
+      if (portalId === 'buyer') loadBuyerData();
+      if (portalId === 'admin') loadAdminData();
+      if (portalId === 'trace') loadTraceDetails('soya-baramati-2026-demo');
+    }
+
+    // ==================== FPO PORTAL LOGIC ====================
+    let fpoData = { farmers: [], harvests: [], batches: [], orders: [], payments: [] };
+
+    function switchFpoSubTab(tab) {
+      ['harvests', 'batch-builder', 'orders', 'payments', 'directory'].forEach(t => {
+        document.getElementById(`fpo-content-${t}`).classList.add('hidden');
+        document.getElementById(`fpo-sub-${t}`).className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap';
+      });
+      document.getElementById(`fpo-content-${tab}`).classList.remove('hidden');
+      document.getElementById(`fpo-sub-${tab}`).className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-emerald-600 text-emerald-800 whitespace-nowrap';
+    }
+
+    async function loadFpoData() {
+      try {
+        const [farmers, harvests, batches, orders, payments] = await Promise.all([
+          apiRequest('/farmers'),
+          apiRequest('/harvests'),
+          apiRequest('/batches'),
+          apiRequest('/orders'),
+          apiRequest('/payments')
+        ]);
+        fpoData = { farmers, harvests, batches, orders, payments };
+
+        // Metrics
+        document.getElementById('metric-farmers-count').innerText = farmers.length;
+        const pending = harvests.filter(h => h.status === 'SUBMITTED' || h.status === 'UNDER_REVIEW');
+        document.getElementById('metric-pending-harvests').innerText = pending.length;
+        document.getElementById('fpo-pending-badge').innerText = `${pending.length} Pending`;
+        document.getElementById('metric-batches-count').innerText = batches.length;
+        document.getElementById('metric-orders-count').innerText = orders.length;
+
+        const totalReconciled = payments
+          .filter(p => p.status === 'SETTLED' || p.status === 'RECONCILED')
+          .reduce((sum, p) => sum + p.amount, 0);
+        document.getElementById('metric-payments-reconciled').innerText = `₹ ${totalReconciled.toLocaleString('en-IN')}`;
+
+        // Render Harvests Verification Queue
+        const hContainer = document.getElementById('fpo-harvests-list');
+        hContainer.innerHTML = harvests.length === 0 ? '<p class="p-6 text-center text-slate-400 text-xs">No harvests submitted yet.</p>' :
+          harvests.map(h => `
+            <div class="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:bg-slate-50 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-emerald-800">${h.harvest_id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold ${
+                    h.status === 'VERIFIED' ? 'bg-emerald-100 text-emerald-800' :
+                    h.status === 'REJECTED' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800'
+                  }">${h.status}</span>
+                  ${h.quality_grade ? `<span class="px-2 py-0.5 text-2xs rounded bg-slate-100 text-slate-700 font-semibold">${h.quality_grade}</span>` : ''}
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1.5">${h.crop_name} ${h.variety ? `(${h.variety})` : ''} — <span class="text-emerald-700">${h.quantity} ${h.measurement_unit}</span></h4>
+                <p class="text-xs text-slate-500 mt-0.5">Farmer: <strong class="text-slate-800">${h.farmer_name}</strong> • Plot: ${h.farm_name || 'Main Farm'}</p>
+                ${h.latitude ? `<p class="text-xs text-slate-500 mt-0.5">📍 Geo-Tag: ${h.latitude.toFixed(4)}, ${h.longitude.toFixed(4)}</p>` : ''}
+                ${h.notes ? `<p class="text-xs italic text-slate-600 mt-1">"${h.notes}"</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                ${h.status !== 'VERIFIED' ? `
+                  <button onclick="verifyHarvestPrompt(${h.id}, true)" class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-2xs">
+                    Verify & Certify Grade A ✓
+                  </button>
+                  <button onclick="verifyHarvestPrompt(${h.id}, false)" class="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition shadow-2xs">
+                    Reject ✕
+                  </button>
+                ` : `
+                  <span class="text-xs text-emerald-800 font-bold bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    ✓ Certified (${h.available_quantity} Qtl Unallocated)
+                  </span>
+                `}
+              </div>
+            </div>
+          `).join('');
+
+        // Render Batch Builder Pool
+        const bPool = document.getElementById('builder-harvests-pool');
+        const availablePool = harvests.filter(h => h.status === 'VERIFIED' && h.available_quantity > 0);
+        bPool.innerHTML = availablePool.length === 0 ? '<p class="text-xs text-slate-400 p-2">No verified harvests with unallocated quantity.</p>' :
+          availablePool.map(h => `
+            <div class="p-3 bg-white rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+              <div>
+                <span class="font-mono font-bold text-emerald-800">${h.harvest_id}</span> • <strong>${h.farmer_name}</strong> (${h.crop_name})
+                <p class="text-slate-500">Available: <strong>${h.available_quantity} ${h.measurement_unit}</strong> (Total: ${h.quantity})</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-500">Allocate (Qtl):</span>
+                <input type="number" min="0" max="${h.available_quantity}" data-id="${h.id}" oninput="calcBatchTotal()" class="alloc-input w-24 border border-slate-300 rounded-lg p-1.5 text-right font-bold text-emerald-800" placeholder="0">
+              </div>
+            </div>
+          `).join('');
+
+        // Render Active Batches & QR Controls
+        const batchesContainer = document.getElementById('fpo-batches-list');
+        if (batchesContainer) {
+          batchesContainer.innerHTML = batches.length === 0 ? '<p class="text-xs text-slate-400">No batches created yet.</p>' :
+            batches.map(b => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs">
+                <div class="flex items-center gap-3">
+                  <img src="${API}/trace/${b.public_trace_token}/qr-png" alt="QR ${b.batch_id}" class="w-16 h-16 rounded-lg border border-slate-200 bg-white p-1 shrink-0" />
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono font-bold text-emerald-800">${b.batch_id}</span>
+                      <span class="px-2 py-0.5 rounded-full text-3xs font-bold ${(b.qr_status || 'ACTIVE') === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">QR: ${b.qr_status || 'ACTIVE'}</span>
+                    </div>
+                    <p class="font-bold text-slate-900 mt-0.5">${b.crop_name} ${b.variety ? `(${b.variety})` : ''} — ${b.total_quantity} ${b.measurement_unit}</p>
+                    <p class="text-3xs text-slate-500 font-mono truncate max-w-xs">${b.public_trace_url || `/trace/${b.public_trace_token}`}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="${API}/trace/${b.public_trace_token}/qr-png?download=1&labeled=1" download="kisan-passport-${b.batch_id}-label.png" class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-3xs">Download PNG</a>
+                  <a href="${API}/trace/${b.public_trace_token}/qr-svg?download=1" download="kisan-passport-${b.batch_id}.svg" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg font-bold text-3xs">SVG</a>
+                  <button onclick="printPortalQrLabel('${b.batch_id}', '${b.crop_name}', '${b.quality_grade}', '${b.public_trace_token}')" class="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-lg font-bold text-3xs">Print</button>
+                  <button onclick="regenerateBatchQrPrompt(${b.id})" class="px-3 py-1.5 bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-900 rounded-lg font-bold text-3xs">Regenerate</button>
+                  <button onclick="switchPortal('trace'); loadTraceDetails('${b.public_trace_token}')" class="px-3 py-1.5 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 rounded-lg font-bold text-3xs">Trace ↗</button>
+                </div>
+              </div>
+            `).join('');
+        }
+
+        // Render Orders List
+        const oContainer = document.getElementById('fpo-orders-list');
+        oContainer.innerHTML = orders.length === 0 ? '<p class="p-6 text-center text-slate-400 text-xs">No purchase orders received yet.</p>' :
+          orders.map(o => `
+            <div class="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:bg-slate-50 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-blue-900">${o.order_id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold ${
+                    o.delivery_status === 'ACCEPTED' ? 'bg-emerald-100 text-emerald-800' :
+                    o.delivery_status === 'DISPATCHED' ? 'bg-blue-100 text-blue-800' : 'bg-amber-100 text-amber-800'
+                  }">${o.delivery_status}</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-base mt-1">${o.buyer_name} • ${o.requested_quantity} Qtl ${o.crop_name}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Agreed Price: ₹${o.agreed_price_per_unit}/Qtl • Contract Total: <strong class="text-slate-900">₹${o.total_amount.toLocaleString('en-IN')}</strong></p>
+                ${o.carrier_name ? `<p class="text-xs text-slate-600 mt-1">🚚 Carrier: ${o.carrier_name} • Vehicle: ${o.vehicle_number} • Waybill: ${o.waybill_number}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                ${o.delivery_status === 'PENDING' ? `
+                  <button onclick="dispatchOrderPrompt(${o.id})" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition">
+                    Dispatch Consignment 🚚 →
+                  </button>
+                ` : o.delivery_status === 'DISPATCHED' ? `
+                  <button onclick="markDelivered(${o.id})" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-bold transition">
+                    Mark Delivered at Facility →
+                  </button>
+                ` : `
+                  <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    ✓ Fulfilled & Accepted
+                  </span>
+                `}
+              </div>
+            </div>
+          `).join('');
+
+        // Render Payments & Disbursements
+        const pContainer = document.getElementById('fpo-payments-list');
+        pContainer.innerHTML = payments.length === 0 ? '<p class="text-xs text-slate-400 p-2">No payment records found.</p>' :
+          payments.map(p => `
+            <div class="p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 hover:bg-slate-50 text-xs">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono font-bold text-emerald-800">${p.payment_id}</span>
+                  <span class="px-2 py-0.5 rounded font-bold ${p.status === 'RECONCILED' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">${p.status}</span>
+                  <span class="text-slate-400">(${p.beneficiary_type}: ${p.beneficiary_name})</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm mt-1">₹ ${p.amount.toLocaleString('en-IN')} via ${p.payment_method}</h4>
+                <p class="text-slate-500">Ref: ${p.payment_reference || 'N/A'} • Statement Ref: ${p.bank_statement_ref || 'Unmatched'}</p>
+              </div>
+              <div>
+                ${p.status !== 'RECONCILED' ? `
+                  <button onclick="reconcilePaymentPrompt(${p.id})" class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold">
+                    Reconcile with Bank Statement ✓
+                  </button>
+                ` : `
+                  <span class="text-emerald-700 font-bold">✓ Reconciled</span>
+                `}
+              </div>
+            </div>
+          `).join('');
+
+        // Render Directory
+        document.getElementById('fpo-member-count').innerText = `${farmers.length} farmers`;
+        const dContainer = document.getElementById('fpo-directory-list');
+        dContainer.innerHTML = farmers.map(f => `
+          <div class="p-4 flex justify-between items-center text-xs hover:bg-slate-50">
+            <div>
+              <span class="font-mono text-emerald-800 font-bold">${f.farmer_id}</span> — <strong class="text-slate-900 text-sm">${f.full_name}</strong>
+              <p class="text-slate-500">${f.village}, ${f.district}, ${f.state} • Mobile: ${f.phone_number}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-2xs">Active Farmer Member</span>
+          </div>
+        `).join('');
+
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function verifyHarvestPrompt(id, approved) {
+      const remarks = prompt(approved ? 'Enter agronomist verification notes (Moisture %, grain cleanliness):' : 'Enter rejection reason:', approved ? 'Moisture 10.4%, zero foreign matter. Approved for Grade A certification.' : 'Moisture above 14%.');
+      if (remarks === null) return;
+      try {
+        await apiRequest(`/harvests/${id}/verify`, 'POST', {
+          approved,
+          quality_grade: 'Grade A Premium',
+          verification_remarks: remarks
+        });
+        showToast(`Harvest ${approved ? 'CERTIFIED' : 'REJECTED'} successfully!`);
+        loadFpoData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function calcBatchTotal() {
+      let total = 0;
+      document.querySelectorAll('.alloc-input').forEach(input => {
+        total += parseFloat(input.value) || 0;
+      });
+      document.getElementById('builder-total-allocated').innerText = total;
+    }
+
+    async function submitCreateBatch() {
+      const crop = document.getElementById('builder-crop').value.trim();
+      const variety = document.getElementById('builder-variety').value.trim();
+      const grade = document.getElementById('builder-grade').value;
+
+      const allocations = [];
+      document.querySelectorAll('.alloc-input').forEach(input => {
+        const qty = parseFloat(input.value) || 0;
+        if (qty > 0) {
+          allocations.push({
+            harvest_id: parseInt(input.dataset.id),
+            quantity: qty
+          });
+        }
+      });
+
+      if (allocations.length === 0) return showToast('Please enter allocation quantity for at least one harvest', true);
+
+      try {
+        const res = await apiRequest('/batches', 'POST', {
+          crop_name: crop,
+          variety: variety,
+          quality_grade: grade,
+          measurement_unit: 'Quintals',
+          allocations
+        });
+        showToast(`Batch ${res.batch_id} created with SHA-256 proof hash & QR token: ${res.public_trace_token}!`);
+        loadFpoData();
+        switchFpoSubTab('harvests');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function dispatchOrderPrompt(orderId) {
+      const carrier = prompt('Enter Carrier Name:', 'Sahyadri Agro Logistics');
+      if (!carrier) return;
+      const vehicle = prompt('Enter Vehicle Registration Number:', 'MH-12-Q-4521');
+      const waybill = prompt('Enter Waybill / Bilty Number:', `WB-${Date.now().toString().slice(-6)}`);
+
+      try {
+        await apiRequest(`/orders/${orderId}/delivery`, 'PUT', {
+          delivery_status: 'DISPATCHED',
+          carrier_name: carrier,
+          vehicle_number: vehicle,
+          waybill_number: waybill,
+          delivery_notes: `Consignment in transit from Baramati central warehouse to buyer plant.`
+        });
+        showToast(`Order marked DISPATCHED via ${vehicle}!`);
+        loadFpoData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function markDelivered(orderId) {
+      try {
+        await apiRequest(`/orders/${orderId}/delivery`, 'PUT', {
+          delivery_status: 'DELIVERED',
+          delivery_notes: 'Consignment vehicle arrived at buyer intake plant. Awaiting lab test.'
+        });
+        showToast('Order marked DELIVERED at buyer facility.');
+        loadFpoData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function reconcilePaymentPrompt(paymentId) {
+      const stmtRef = prompt('Enter Bank Statement Reference (UTR / Bank Entry):', `HDFC-STMT-${Date.now().toString().slice(-8)}`);
+      if (!stmtRef) return;
+      try {
+        await apiRequest('/payments/reconcile', 'POST', {
+          payment_id: paymentId,
+          bank_statement_ref: stmtRef,
+          reconciliation_notes: 'Settlement confirmed against FPO Current Account statement.'
+        });
+        showToast('Payment successfully RECONCILED with bank statement proof!');
+        loadFpoData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // ==================== BUYER PORTAL LOGIC ====================
+    let buyerData = { batches: [], orders: [] };
+
+    async function loadBuyerData() {
+      try {
+        const [batches, orders] = await Promise.all([
+          apiRequest('/batches'),
+          apiRequest('/orders')
+        ]);
+        buyerData = { batches, orders };
+
+        const bGrid = document.getElementById('buyer-batches-grid');
+        bGrid.innerHTML = batches.length === 0 ? '<p class="text-xs text-slate-400 p-4">No batches available for procurement.</p>' :
+          batches.map(b => `
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:border-blue-500 transition flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start">
+                  <span class="font-mono text-xs font-bold text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">${b.batch_id}</span>
+                  <span class="px-2 py-0.5 text-2xs font-bold rounded bg-emerald-100 text-emerald-800">${b.quality_grade}</span>
+                </div>
+                <h4 class="text-xl font-extrabold text-slate-900 mt-2">${b.crop_name}</h4>
+                <p class="text-xs text-slate-500">${b.variety || 'Certified Pure Line'}</p>
+
+                <div class="mt-4 p-3 bg-slate-50 rounded-xl text-xs space-y-1">
+                  <div class="flex justify-between"><span>Batch Volume:</span><strong>${b.total_quantity} ${b.measurement_unit}</strong></div>
+                  <div class="flex justify-between"><span>Aggregating FPO:</span><span class="font-medium">${b.fpo_name}</span></div>
+                  <div class="flex justify-between"><span>Verified Farms:</span><span class="font-medium">${b.contributing_farmers_count} smallholders</span></div>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button onclick="switchPortal('trace'); loadTraceDetails('${b.public_trace_token}')" class="px-3 py-1.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+                  QR Trace ↗
+                </button>
+                <button onclick="createPoPrompt(${b.id}, '${b.batch_id}', ${b.total_quantity})" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold transition shadow-xs">
+                  Create Purchase Order →
+                </button>
+              </div>
+            </div>
+          `).join('');
+
+        const oContainer = document.getElementById('buyer-orders-list');
+        oContainer.innerHTML = orders.length === 0 ? '<p class="text-xs text-slate-400 p-6 text-center">No active purchase contracts found.</p>' :
+          orders.map(o => `
+            <div class="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:bg-slate-50 transition">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-blue-900">${o.order_id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-2xs font-bold ${
+                    o.delivery_status === 'ACCEPTED' ? 'bg-emerald-100 text-emerald-800' :
+                    o.delivery_status === 'DELIVERED' ? 'bg-amber-100 text-amber-800' :
+                    o.delivery_status === 'DISPATCHED' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'
+                  }">${o.delivery_status}</span>
+                </div>
+                <h4 class="font-extrabold text-slate-900 text-base mt-1">${o.requested_quantity} Qtl ${o.crop_name} (Batch ${o.batch_code})</h4>
+                <p class="text-xs text-slate-500 mt-0.5">Rate: ₹${o.agreed_price_per_unit}/Qtl • Contract Total: <strong class="text-slate-900">₹${o.total_amount.toLocaleString('en-IN')}</strong></p>
+                ${o.carrier_name ? `<p class="text-xs text-blue-800 mt-1">🚚 Inbound: ${o.carrier_name} • Vehicle: ${o.vehicle_number} • Waybill: ${o.waybill_number}</p>` : ''}
+                ${o.acceptance_remarks ? `<p class="text-xs italic text-emerald-700 mt-1">Lab Check: "${o.acceptance_remarks}"</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                ${o.delivery_status === 'DELIVERED' ? `
+                  <button onclick="acceptOrderPrompt(${o.id}, true)" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-xs">
+                    Confirm Lab Check & Accept Delivery ✓
+                  </button>
+                ` : o.delivery_status === 'ACCEPTED' ? `
+                  <span class="text-xs font-bold text-emerald-700">✓ Consignment Verified & Settled</span>
+                ` : `
+                  <span class="text-xs text-slate-400">Logistics In Transit</span>
+                `}
+              </div>
+            </div>
+          `).join('');
+
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function createPoPrompt(batchId, batchCode, maxQty) {
+      const qtyStr = prompt(`Enter Order Quantity in Quintals (Max ${maxQty}):`, maxQty);
+      if (!qtyStr) return;
+      const qty = parseFloat(qtyStr);
+      if (!qty || qty <= 0 || qty > maxQty) return showToast('Invalid order quantity', true);
+
+      const rateStr = prompt('Enter Agreed Rate per Quintal (₹):', '4850');
+      const rate = parseFloat(rateStr) || 4850;
+      const plantAddress = prompt('Enter Delivery Intake Facility Address:', 'AgroCorp Processing Plant, Hadapsar, Pune');
+
+      try {
+        const res = await apiRequest('/orders', 'POST', {
+          batch_id: batchId,
+          requested_quantity: qty,
+          agreed_price_per_unit: rate,
+          destination_address: plantAddress
+        });
+        showToast(`Purchase Order ${res.order_id} generated for ₹${res.total_amount.toLocaleString('en-IN')}!`);
+        loadBuyerData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function acceptOrderPrompt(orderId, accepted) {
+      const labRemarks = prompt('Enter Intake Lab Inspection Remarks (Moisture %, purity, test weight):', 'Physical sample moisture 10.4%, test weight 72 kg/hL. Passed quality acceptance.');
+      if (labRemarks === null) return;
+      try {
+        await apiRequest(`/orders/${orderId}/acceptance`, 'PUT', {
+          accepted,
+          notes: labRemarks
+        });
+        showToast('Delivery acceptance recorded and logged in public traceability certificate!');
+        loadBuyerData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // ==================== ADMIN PORTAL LOGIC ====================
+    async function loadAdminData() {
+      try {
+        const [stats, users, fpos, audit] = await Promise.all([
+          apiRequest('/admin/stats'),
+          apiRequest('/admin/users'),
+          apiRequest('/organizations'),
+          apiRequest('/admin/audit-logs')
+        ]);
+
+        const kpisContainer = document.getElementById('admin-kpis-container');
+        kpisContainer.innerHTML = `
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 uppercase">Total Farmers</span>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${stats.total_farmers}</p>
+            <span class="text-3xs text-emerald-700">${stats.total_acres} Registered Acres</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 uppercase">Harvests Logged</span>
+            <p class="text-2xl font-extrabold text-slate-900 mt-1">${stats.total_harvest_quantity_quintals} Qtl</p>
+            <span class="text-3xs text-slate-500">${stats.total_batches_created} Batches Minted</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 uppercase">Gross Contracts</span>
+            <p class="text-2xl font-extrabold text-blue-900 mt-1">₹ ${stats.total_transacted_inr.toLocaleString('en-IN')}</p>
+            <span class="text-3xs text-slate-500">${stats.total_purchase_orders} Purchase Orders</span>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 uppercase">Settled & Reconciled</span>
+            <p class="text-2xl font-extrabold text-emerald-700 mt-1">₹ ${stats.total_settled_inr.toLocaleString('en-IN')}</p>
+            <span class="text-3xs text-emerald-700">Bank Reconciled</span>
+          </div>
+        `;
+
+        // Users
+        const uList = document.getElementById('admin-users-list');
+        uList.innerHTML = users.map(u => `
+          <div class="p-3.5 flex justify-between items-center text-xs hover:bg-slate-50">
+            <div>
+              <strong class="text-slate-900">${u.full_name}</strong>
+              <p class="text-slate-500">Mobile: ${u.phone_number} • Role: <span class="font-bold text-emerald-800">${u.role}</span></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-2xs font-bold ${u.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${u.is_active ? 'Active' : 'Disabled'}
+              </span>
+              <button onclick="toggleUserStatus(${u.id})" class="px-2 py-1 text-2xs font-bold border border-slate-300 rounded hover:bg-slate-100">
+                ${u.is_active ? 'Disable' : 'Enable'}
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        // FPOs
+        const fList = document.getElementById('admin-fpos-list');
+        fList.innerHTML = fpos.map(f => `
+          <div class="p-3 flex justify-between items-center text-xs">
+            <div>
+              <span class="font-mono font-bold text-emerald-800">${f.code}</span> — <strong>${f.name}</strong>
+              <p class="text-slate-500">${f.district}, ${f.state} • Contact: ${f.contact_person} (${f.phone})</p>
+            </div>
+            <span class="text-2xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">Verified FPO</span>
+          </div>
+        `).join('');
+
+        // Audit Logs
+        const aList = document.getElementById('admin-audit-list');
+        aList.innerHTML = audit.map(a => `
+          <div class="p-3 flex justify-between items-center text-xs font-mono">
+            <div>
+              <span class="font-bold text-slate-800">${a.action}</span>
+              <p class="text-slate-500 text-3xs font-sans">${a.details || ''}</p>
+            </div>
+            <div class="text-right text-slate-400 text-3xs">
+              <span>${new Date(a.created_at).toLocaleString()}</span>
+            </div>
+          </div>
+        `).join('');
+
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function switchAdminTab(tab) {
+      ['users', 'fpos', 'audit'].forEach(t => {
+        document.getElementById(`admin-content-${t}`).classList.add('hidden');
+        document.getElementById(`admin-tab-${t}`).className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500';
+      });
+      document.getElementById(`admin-content-${tab}`).classList.remove('hidden');
+      document.getElementById(`admin-tab-${tab}`).className = 'px-4 py-2.5 text-xs font-bold border-b-2 border-slate-900 text-slate-900';
+    }
+
+    async function toggleUserStatus(userId) {
+      try {
+        await apiRequest(`/admin/users/${userId}/toggle-active`, 'PUT');
+        showToast('User status updated.');
+        loadAdminData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    async function regenerateBatchQrPrompt(batchId) {
+      const reason = prompt('Enter reason for controlled QR regeneration (previous QR token will be revoked):', 'Reprinting damaged packaging sticker');
+      if (!reason || !reason.trim()) return;
+      try {
+        const res = await apiRequest(`/batches/${batchId}/qr/regenerate`, 'POST', { reason: reason.trim() });
+        showToast(`New QR ${res.qr_code_id} generated! Previous token revoked.`);
+        loadFpoData();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    function printPortalQrLabel(batchId, cropName, grade, token) {
+      const w = window.open('', '_blank', 'width=480,height=600');
+      if (!w) return;
+      w.document.write(`<!DOCTYPE html><html><body style="font-family:sans-serif;text-align:center;padding:24px;">
+        <div style="border:2px solid #065f46;border-radius:12px;padding:16px;max-width:340px;margin:0 auto;">
+          <h3 style="margin:0 0 8px;color:#064e3b;">KISAN PASSPORT • VERIFIED</h3>
+          <img src="${API}/trace/${token}/qr-svg" style="width:220px;height:220px;" />
+          <p style="margin:8px 0 2px;font-weight:bold;">${batchId} • ${cropName}</p>
+          <p style="margin:0;font-size:12px;color:#475569;">${grade} • Scan camera to verify origin</p>
+        </div>
+        <script>window.onload=function(){setTimeout(function(){window.print();},250);};</script>
+      </body></html>`);
+      w.document.close();
+    }
+
+    // ==================== PUBLIC TRACEABILITY LOGIC ====================
+    async function loadTraceDetails(token) {
+      const container = document.getElementById('trace-output-container');
+      container.innerHTML = '<p class="text-center text-slate-500 py-12 text-sm font-medium">Verifying cryptographic batch certificate...</p>';
+      try {
+        const res = await fetch(`${API}/trace/${encodeURIComponent(token)}`);
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          if (res.status === 410) {
+            container.innerHTML = `
+              <div class="bg-amber-50 border border-amber-300 rounded-3xl p-8 text-center space-y-2">
+                <span class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs uppercase">QR ${errData.qr_status || 'REVOKED'}</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-2">${errData.detail || 'This QR code is no longer active.'}</h3>
+                <p class="text-xs text-slate-600">Batch: <strong>${errData.batch_id || 'N/A'}</strong> • Reason: ${errData.revoked_reason || 'Controlled revocation'}</p>
+              </div>`;
+            return;
+          }
+          throw new Error(errData.detail || 'Invalid trace token or batch not found');
+        }
+        const data = await res.json();
+
+        container.innerHTML = `
+          <!-- Header Certificate -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 md:p-8 shadow-2xs">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 pb-6">
+              <div>
+                <span class="text-xs uppercase font-extrabold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full border border-emerald-200">
+                  ${data.verification_badge}
+                </span>
+                <h3 class="text-3xl font-extrabold text-slate-900 mt-2">${data.crop_name}</h3>
+                <p class="text-sm text-slate-500">${data.variety || 'Standard'} • ${data.product_category || 'Agricultural Produce'}</p>
+              </div>
+              <div class="sm:text-right">
+                <span class="text-2xs font-mono text-slate-400">BATCH PASSPORT ID</span>
+                <p class="font-mono text-lg font-bold text-emerald-800">${data.batch_id}</p>
+                <span class="inline-block mt-1 text-xs px-2.5 py-0.5 rounded-full bg-slate-100 font-bold text-slate-700">Quality: ${data.quality_grade || 'Pending Verification'}</span>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 text-center text-xs">
+              <div class="p-3.5 bg-slate-50 rounded-2xl"><span class="text-slate-400 block">Origin Region</span><strong class="block text-slate-900 text-sm mt-1">${data.origin_region}</strong></div>
+              <div class="p-3.5 bg-slate-50 rounded-2xl"><span class="text-slate-400 block">Harvest Period</span><strong class="block text-slate-900 text-sm mt-1">${data.harvest_period}</strong></div>
+              <div class="p-3.5 bg-slate-50 rounded-2xl"><span class="text-slate-400 block">Certified Volume</span><strong class="block text-slate-900 text-sm mt-1">${data.total_quantity} ${data.measurement_unit}</strong></div>
+              <div class="p-3.5 bg-slate-50 rounded-2xl"><span class="text-slate-400 block">Aggregating FPO</span><strong class="block text-slate-900 text-sm mt-1 truncate">${data.fpo_name}</strong></div>
+            </div>
+          </div>
+
+          <!-- Cryptographic Proof Card -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Cryptographic Provenance Anchor (Hash Proof)</h4>
+                <p class="text-xs text-slate-500">Deterministic SHA-256 Merkle anchor verifying immutable batch state</p>
+              </div>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                ✓ Cryptographically Anchored
+              </span>
+            </div>
+            <div class="mt-3 p-3 bg-slate-900 text-emerald-400 rounded-xl font-mono text-xs break-all">
+              ${data.cryptographic_hash}
+            </div>
+          </div>
+
+          <!-- Public QR Matrix -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 text-center shadow-2xs">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Official Scannable QR Code (${data.qr_status || 'ACTIVE'} • ${data.scan_count || 0} scans)</h4>
+            <div class="mt-4 flex justify-center">
+              <div class="p-4 bg-white border border-slate-200 rounded-3xl inline-block shadow-inner">
+                <img src="${API}/trace/${data.public_token}/qr-png" alt="QR Code" class="w-48 h-48 mx-auto">
+              </div>
+            </div>
+            <p class="text-xs font-mono text-slate-500 mt-2">${data.public_trace_url || `/trace/${data.public_token}`}</p>
+            <div class="mt-4 flex justify-center gap-2 flex-wrap">
+              <a href="${API}/trace/${data.public_token}/qr-png?download=1&labeled=1" download="kisan-passport-${data.batch_id}-label.png" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold">Download PNG Label</a>
+              <a href="${API}/trace/${data.public_token}/qr-svg?download=1" download="kisan-passport-${data.batch_id}.svg" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold">Download SVG</a>
+              <button onclick="printPortalQrLabel('${data.batch_id}', '${data.crop_name}', '${data.quality_grade || 'Verified'}', '${data.public_token}')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold">Print Label</button>
+            </div>
+          </div>
+
+          <!-- Farm Origins -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Contributing Smallholder Farm Origins (${data.contributing_farms_count} Farms)</h4>
+                <p class="text-xs text-slate-500">Directly audited under FPO collective aggregation</p>
+              </div>
+              <span class="text-2xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">🔒 Privacy Preserved</span>
+            </div>
+            <div class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden">
+              ${data.origins.map(o => `
+                <div class="p-3.5 flex justify-between items-center text-xs hover:bg-slate-50">
+                  <div>
+                    <strong class="text-slate-900 text-sm">${o.farmer_display_name}</strong>
+                    <p class="text-slate-500">${o.village}, ${o.district}, ${o.state} • ${o.crop}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${o.quality_grade}</span>
+                    <p class="text-3xs text-slate-400 mt-0.5">Harvest: ${o.harvest_month_year}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs">
+            <h4 class="font-bold text-slate-900 text-sm mb-4">Verifiable Supply Chain Audit Trail</h4>
+            <div class="relative border-l-2 border-emerald-500 ml-3 space-y-6">
+              ${data.timeline.map(t => `
+                <div class="relative pl-6 text-xs">
+                  <span class="absolute -left-1.5 top-0.5 w-3.5 h-3.5 rounded-full bg-emerald-600 border-2 border-white shadow-2xs"></span>
+                  <div class="flex justify-between items-center">
+                    <strong class="text-slate-900 text-sm">${t.title}</strong>
+                    <span class="text-slate-400 text-2xs font-mono">${new Date(t.timestamp).toLocaleDateString()}</span>
+                  </div>
+                  <p class="text-slate-600 mt-1">${t.description}</p>
+                  <span class="text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md mt-1.5 inline-block font-semibold text-3xs">
+                    📍 ${t.location}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        container.innerHTML = `<p class="p-8 text-center text-red-600 text-sm font-semibold">${err.message}</p>`;
+      }
+    }
+
+    // ==================== AI ASSISTANT WIDGET LOGIC ====================
+    let aiDrawerOpen = false;
+
+    function toggleAiDrawer() {
+      aiDrawerOpen = !aiDrawerOpen;
+      document.getElementById('ai-drawer').classList.toggle('hidden', !aiDrawerOpen);
+    }
+
+    function sendQuickAiQuery(text) {
+      document.getElementById('ai-input-message').value = text;
+      submitAiMessage();
+    }
+
+    async function submitAiMessage() {
+      const input = document.getElementById('ai-input-message');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const container = document.getElementById('ai-chat-messages');
+
+      // User Message
+      container.innerHTML += `
+        <div class="flex gap-2 justify-end">
+          <div class="bg-emerald-700 text-white p-3 rounded-2xl rounded-tr-xs text-xs max-w-[80%]">
+            ${text}
+          </div>
+        </div>
+      `;
+      container.scrollTop = container.scrollHeight;
+
+      // Thinking indicator
+      const loadingId = `ai-loading-${Date.now()}`;
+      container.innerHTML += `
+        <div id="${loadingId}" class="flex gap-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-2xs shrink-0">AI</div>
+          <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-xs text-slate-500 text-xs italic">
+            Thinking...
+          </div>
+        </div>
+      `;
+      container.scrollTop = container.scrollHeight;
+
+      try {
+        const res = await apiRequest('/ai/chat', 'POST', {
+          message: text,
+          language: currentLang
+        });
+
+        document.getElementById(loadingId)?.remove();
+
+        let extraCardHtml = '';
+        if (res.type === 'HARVEST_DRAFT' && res.draft_harvest && res.ready_for_confirmation) {
+          const d = res.draft_harvest;
+          extraCardHtml = `
+            <div class="mt-2.5 p-3 bg-white rounded-xl border border-emerald-300 text-xs space-y-1.5 shadow-2xs">
+              <span class="font-bold text-emerald-900 block text-2xs uppercase tracking-wider">🌾 Draft Harvest Ready for Confirmation</span>
+              <p><strong>Crop:</strong> ${d.crop_name} (${d.variety})</p>
+              <p><strong>Quantity:</strong> ${d.quantity} ${d.measurement_unit}</p>
+              <p><strong>Date:</strong> ${d.harvest_date}</p>
+              <button onclick="confirmAiHarvest(${JSON.stringify(d).replace(/"/g, '&quot;')})" class="w-full mt-2 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-xs transition">
+                Confirm & Record Harvest ✓
+              </button>
+            </div>
+          `;
+        }
+
+        container.innerHTML += `
+          <div class="flex gap-2">
+            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-2xs shrink-0">AI</div>
+            <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-xs text-slate-800 text-xs whitespace-pre-line">
+              ${res.reply}
+              ${extraCardHtml}
+            </div>
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      } catch (err) {
+        document.getElementById(loadingId)?.remove();
+        container.innerHTML += `
+          <div class="flex gap-2">
+            <div class="w-6 h-6 rounded-full bg-red-100 text-red-800 flex items-center justify-center font-bold text-2xs shrink-0">!</div>
+            <div class="bg-red-50 text-red-800 p-3 rounded-2xl rounded-tl-xs text-xs">
+              ${err.message}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    async function confirmAiHarvest(draft) {
+      if (!currentUser || currentUser.role !== 'FARMER') {
+        showToast('Please sign in as a Farmer to confirm and save harvest entries', true);
+        openAuthModal();
+        return;
+      }
+
+      try {
+        const res = await apiRequest('/ai/confirm-harvest', 'POST', {
+          farm_id: draft.farm_id || 1,
+          crop_name: draft.crop_name,
+          variety: draft.variety,
+          quantity: draft.quantity,
+          measurement_unit: draft.measurement_unit,
+          notes: draft.notes
+        });
+        showToast(`Harvest ${res.harvest_id} confirmed and saved to central database!`);
+        const container = document.getElementById('ai-chat-messages');
+        container.innerHTML += `
+          <div class="p-2.5 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-xl text-2xs font-bold">
+            ✓ Successfully committed harvest ID ${res.harvest_id} to database!
+          </div>
+        `;
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    }
+
+    // Initialize application on load
+    window.addEventListener('load', () => {
+      setLanguage(currentLang);
+      initSession();
+      loadFpoData();
+    });
+  </script>
+</body>
+</html>
