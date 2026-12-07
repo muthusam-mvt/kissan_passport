@@ -7,8 +7,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
-    // 10.0.2.2 connects to host machine localhost from standard Android emulator
-    private var baseUrl: String = "http://localhost:8001/"
+    // Production Render backend URL (must keep trailing slash)
+    private var baseUrl: String = "https://kisan-passport-api.onrender.com/"
     fun setBaseUrl(url: String) {
         baseUrl = if (url.endsWith("/")) url else "$url/"
         retrofitInstance = null
@@ -23,9 +23,9 @@ object RetrofitClient {
             }
 
             val client = OkHttpClient.Builder()
-                .connectTimeout(15, TimeUnit.SECONDS)
-                .readTimeout(15, TimeUnit.SECONDS)
-                .writeTimeout(15, TimeUnit.SECONDS)
+                .connectTimeout(60, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS)
                 .addInterceptor(logging)
                 .build()
 
